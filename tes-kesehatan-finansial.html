@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Kesehatan Finansial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --bg-alt:#1A1A1A; --accent:#F2EE44;
+    --white:#FFFFFF; --muted:#888888; --line:#333333; --black:#0F0F0F;
+    --red:#E84C3D; --orange:#F2A93B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:'Inter', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  a{color:var(--accent);}
+
+  .topnav{border-bottom:1px solid var(--line); padding:18px 0;}
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+
+  .hero{padding:70px 0 60px; border-bottom:2px solid var(--accent);}
+  .tag{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:8px 14px; margin-bottom:28px;}
+  .hero h1{font-size:clamp(34px, 6vw, 58px); color:var(--white);}
+  .hero h1 span{color:var(--accent);}
+  .hero p{margin-top:20px; max-width:640px; color:var(--muted); font-size:18px;}
+  .hero .cta{margin-top:32px; display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:var(--black); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px; padding:14px 28px; border-radius:999px; text-decoration:none; cursor:pointer; border:none;}
+
+  section{padding:60px 0; border-bottom:1px solid var(--line);}
+  .label{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; margin-bottom:20px;}
+  section h2{font-size:clamp(26px, 4vw, 34px); margin-bottom:18px;}
+  section > .wrap > p.lead{color:var(--muted); font-size:17px; max-width:680px; margin-bottom:36px;}
+
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  @media (max-width:780px){ .grid{grid-template-columns:1fr;} }
+  .card{border:1px solid var(--line); padding:24px; position:relative;}
+  .card h3{font-size:17px; margin-bottom:8px; color:var(--white);}
+  .card p{color:var(--muted); font-size:14px;}
+  .card .weight{
+    display:inline-block; margin-top:12px; font-family:'Space Grotesk',sans-serif;
+    font-weight:600; font-size:13px; color:var(--accent);
+  }
+
+  .steps{display:flex; flex-direction:column; gap:0;}
+  .step{display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line);}
+  .step:first-child{border-top:none;}
+  .step .n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; color:var(--accent); min-width:40px;}
+  .step h4{font-size:16px; color:var(--white); margin-bottom:6px;}
+  .step p{color:var(--muted); font-size:15px;}
+
+  .calc-box{background:var(--bg-alt); border:1px solid var(--line); padding:36px;}
+  @media (max-width:680px){ .calc-box{padding:22px;} }
+  .calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:8px;}
+  @media (max-width:680px){ .calc-grid{grid-template-columns:1fr;} }
+  .field label{display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500;}
+  .field label .hint{color:var(--accent); cursor:help; border-bottom:1px dotted var(--accent);}
+  .input-row{position:relative; display:flex; align-items:center; border:1px solid var(--line); background:var(--bg);}
+  .input-row .prefix{padding:0 14px; color:var(--muted); font-size:15px; border-right:1px solid var(--line); height:48px; display:flex; align-items:center;}
+  .input-row input[type=text]{
+    flex:1; background:transparent; border:none; outline:none; color:var(--white);
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; padding:0 14px; height:48px; width:100%;
+  }
+
+  .btn-calc{
+    width:100%; margin-top:28px; background:var(--accent); color:var(--black); border:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; padding:16px; cursor:pointer; letter-spacing:.3px;
+  }
+  .btn-calc:hover{filter:brightness(1.05);}
+
+  .results{margin-top:36px; display:none;}
+  .results.show{display:block;}
+
+  .score-hero{text-align:center; padding:40px 0 32px; border-top:2px solid var(--accent); border-bottom:2px solid var(--accent); margin-bottom:28px;}
+  .score-hero .small{font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:14px;}
+  .score-ring{
+    width:180px; height:180px; border-radius:50%; margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+    background: conic-gradient(var(--accent) calc(var(--pct,0)*1%), var(--line) 0);
+    position:relative;
+  }
+  .score-ring::before{
+    content:''; position:absolute; width:148px; height:148px; border-radius:50%; background:var(--bg);
+  }
+  .score-ring .score-num{
+    position:relative; z-index:2; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:44px; color:var(--white);
+  }
+  .score-category{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px; margin-bottom:8px;
+  }
+  .score-category.sangat-sehat{ color:var(--accent); }
+  .score-category.cukup-sehat{ color:var(--white); }
+  .score-category.waspada{ color:var(--orange); }
+  .score-category.bahaya{ color:var(--red); }
+  .score-hero .desc{color:var(--muted); font-size:15px; max-width:480px; margin:0 auto;}
+
+  .ratio-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;}
+  @media (max-width:680px){ .ratio-grid{grid-template-columns:1fr;} }
+  .ratio-card{border:1px solid var(--line); padding:18px;}
+  .ratio-card .l{font-size:13px; color:var(--muted); margin-bottom:6px;}
+  .ratio-card .v{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; color:var(--white); margin-bottom:6px;}
+  .ratio-card .bar-track{height:8px; background:var(--bg); border:1px solid var(--line); overflow:hidden; margin-bottom:8px;}
+  .ratio-card .bar-fill{height:100%; background:var(--accent);}
+  .ratio-card .target{font-size:12px; color:var(--muted);}
+
+  .tips-box{
+    margin-top:28px; border:1px solid var(--accent); padding:22px; background:rgba(242,238,68,0.06);
+  }
+  .tips-box h4{font-size:16px; color:var(--accent); margin-bottom:10px;}
+  .tips-box ul{margin-left:18px; color:var(--white); font-size:14px;}
+  .tips-box li{margin-bottom:6px;}
+
+  .formula-box{
+    background:var(--accent); color:var(--black); font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:clamp(13px,2vw,16px); padding:16px 20px; margin:16px 0; display:inline-block;
+  }
+  .logic-block{margin-bottom:36px;}
+  .logic-block h3{font-size:20px; color:var(--white); margin-bottom:10px;}
+  .logic-block p{color:var(--muted); font-size:15px; max-width:720px;}
+  table.assump{width:100%; border-collapse:collapse; margin-top:18px; font-size:14px;}
+  table.assump th{background:var(--accent); color:var(--black); text-align:left; padding:10px 14px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
+  table.assump td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--white);}
+  table.assump tr:nth-child(even) td{background:var(--bg-alt);}
+
+  footer{padding:50px 0 70px; text-align:center;}
+  footer .disclaimer{font-size:13px; color:var(--muted); max-width:620px; margin:0 auto 18px; font-style:italic;}
+  footer .handle{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent); font-size:15px;}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Tes Kesehatan Finansial</span>
+      <h1>Keuanganmu <span>sehat</span> atau cuma "kelihatan" baik-baik aja?</h1>
+      <p>Gaji besar bukan jaminan keuangan sehat. Tes ini ngukur 3 indikator inti yang dipakai perencana keuangan profesional — hasilnya berupa skor 0-100 yang langsung kelihatan di mana posisimu sekarang.</p>
+      <a href="#calculator" class="cta">Mulai tes ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background">
+    <div class="wrap">
+      <span class="label">Kenapa Ini Penting</span>
+      <h2>3 indikator yang sering nggak disadari</h2>
+      <p class="lead">
+        Banyak orang ngerasa "keuangan aman" cuma karena nggak pernah kehabisan uang di akhir bulan — padahal itu cuma satu sisi. Tes ini menggabungkan 3 rasio yang biasa dipakai perencana keuangan profesional untuk menilai kesehatan finansial seseorang secara objektif, lalu menerjemahkannya jadi satu skor yang mudah dipahami.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>💰 Savings Rate</h3>
+          <p>Berapa persen dari pendapatanmu yang benar-benar tersisa/tertabung tiap bulan, bukan habis terpakai.</p>
+          <div class="weight">Bobot: 40 poin</div>
+        </div>
+        <div class="card">
+          <h3>💳 Debt-to-Income Ratio</h3>
+          <p>Berapa persen pendapatanmu yang "sudah terikat" untuk bayar cicilan/utang setiap bulan — makin tinggi, makin sempit ruang gerak finansialmu.</p>
+          <div class="weight">Bobot: 30 poin</div>
+        </div>
+        <div class="card">
+          <h3>🛟 Emergency Fund Ratio</h3>
+          <p>Kalau pendapatanmu berhenti besok (PHK, sakit, dll), berapa bulan kamu masih bisa hidup dari tabungan darurat yang ada.</p>
+          <div class="weight">Bobot: 30 poin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>Isi 4 angka, langsung dapat skor</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <div><h4>Pendapatan bulanan (take-home)</h4><p>Total uang yang benar-benar masuk ke rekeningmu per bulan, setelah dipotong pajak.</p></div>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <div><h4>Total pengeluaran bulanan</h4><p>Semua keluar — kebutuhan, gaya hidup, cicilan, semuanya. Jangan dikurangi tabungan; ini murni yang "keluar".</p></div>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <div><h4>Total cicilan/utang bulanan</h4><p>Bagian dari pengeluaran di atas yang spesifik untuk bayar utang — KPR, kendaraan, kartu kredit, pinjol, dll. Isi 0 kalau nggak punya utang.</p></div>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <div><h4>Dana darurat yang dimiliki</h4><p>Uang likuid yang bisa dicairkan cepat tanpa rugi besar — tabungan/deposito, BUKAN reksa dana saham atau aset yang nilainya fluktuatif.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Tes</span>
+      <h2>Cek skor kesehatan finansialmu</h2>
+      <p class="lead">Isi 4 angka di bawah, klik hitung skor.</p>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div class="field">
+            <label for="income">Pendapatan bulanan (take-home)</label>
+            <div class="input-row">
+              <span class="prefix">Rp</span>
+              <input type="text" id="income" inputmode="numeric" value="10000000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="expenses">Total pengeluaran bulanan</label>
+            <div class="input-row">
+              <span class="prefix">Rp</span>
+              <input type="text" id="expenses" inputmode="numeric" value="8000000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="debt">Total cicilan/utang per bulan <span class="hint" title="Bagian dari pengeluaran di atas yang khusus untuk bayar utang/cicilan">(?)</span></label>
+            <div class="input-row">
+              <span class="prefix">Rp</span>
+              <input type="text" id="debt" inputmode="numeric" value="2000000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="emergency">Dana darurat yang dimiliki</label>
+            <div class="input-row">
+              <span class="prefix">Rp</span>
+              <input type="text" id="emergency" inputmode="numeric" value="15000000">
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="hitungSkor()">Hitung Skor Kesehatan Finansial →</button>
+
+        <div class="results" id="results">
+          <div class="score-hero">
+            <div class="small">Skor Kesehatan Finansialmu</div>
+            <div class="score-ring" id="scoreRing" style="--pct:0">
+              <div class="score-num" id="scoreNum">0</div>
+            </div>
+            <div class="score-category" id="scoreCategory">–</div>
+            <div class="desc" id="scoreDesc"></div>
+          </div>
+
+          <div class="ratio-grid">
+            <div class="ratio-card">
+              <div class="l">Savings Rate</div>
+              <div class="v" id="savingsRateVal">0%</div>
+              <div class="bar-track"><div class="bar-fill" id="savingsBar" style="width:0%"></div></div>
+              <div class="target">Target ideal: ≥20%</div>
+            </div>
+            <div class="ratio-card">
+              <div class="l">Debt-to-Income Ratio</div>
+              <div class="v" id="dtiVal">0%</div>
+              <div class="bar-track"><div class="bar-fill" id="dtiBar" style="width:0%"></div></div>
+              <div class="target">Target ideal: ≤30%</div>
+            </div>
+            <div class="ratio-card">
+              <div class="l">Dana Darurat</div>
+              <div class="v" id="efVal">0 bln</div>
+              <div class="bar-track"><div class="bar-fill" id="efBar" style="width:0%"></div></div>
+              <div class="target">Target ideal: ≥6 bulan</div>
+            </div>
+          </div>
+
+          <div class="tips-box">
+            <h4>Rekomendasi buat kamu</h4>
+            <ul id="tipsList"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Skor</span>
+      <h2>Bagaimana skor 0-100 ini dihitung</h2>
+
+      <div class="logic-block">
+        <h3>1. Savings Rate — bobot 40 poin</h3>
+        <p>Mengukur berapa persen dari pendapatanmu yang benar-benar tersisa setiap bulan. Skor maksimal (40 poin) tercapai di savings rate 20% — angka yang umum dipakai sebagai standar sehat finansial.</p>
+        <div class="formula-box">Savings Rate = (Pendapatan − Pengeluaran) ÷ Pendapatan × 100%</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>2. Debt-to-Income Ratio — bobot 30 poin</h3>
+        <p>Mengukur seberapa "terikat" pendapatanmu oleh cicilan/utang. Semakin rendah rasio ini, semakin banyak ruang gerak finansialmu. Skor penuh (30 poin) di DTI 0%, menurun linear sampai 0 poin di DTI 35% (ambang yang umum dianggap berisiko oleh bank/lender).</p>
+        <div class="formula-box">DTI = Total Cicilan ÷ Pendapatan × 100%</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>3. Emergency Fund Ratio — bobot 30 poin</h3>
+        <p>Mengukur berapa bulan kamu bisa bertahan hidup dari dana darurat kalau pendapatan berhenti tiba-tiba. Skor penuh (30 poin) tercapai di 6 bulan cakupan — standar umum yang direkomendasikan banyak perencana keuangan.</p>
+        <div class="formula-box">Bulan Cakupan = Dana Darurat ÷ Pengeluaran Bulanan</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>4. Kategori skor akhir</h3>
+        <table class="assump">
+          <tr><th>Skor</th><th>Kategori</th><th>Artinya</th></tr>
+          <tr><td>80 – 100</td><td>Sangat Sehat 💪</td><td>Ketiga indikator dalam kondisi baik — fokus selanjutnya ke optimasi investasi</td></tr>
+          <tr><td>60 – 79</td><td>Cukup Sehat 👍</td><td>Dasar sudah kuat, ada 1-2 area yang masih bisa diperbaiki</td></tr>
+          <tr><td>40 – 59</td><td>Waspada ⚠️</td><td>Ada celah signifikan di salah satu indikator — perlu perhatian dalam beberapa bulan ke depan</td></tr>
+          <tr><td>0 – 39</td><td>Bahaya 🚨</td><td>Lebih dari satu indikator dalam kondisi rawan — prioritaskan perbaikan sebelum hal lain</td></tr>
+        </table>
+      </div>
+
+      <div class="logic-block">
+        <h3>5. Keterbatasan</h3>
+        <p>Tes ini menyederhanakan kesehatan finansial jadi 3 rasio saja — belum memperhitungkan faktor lain seperti proteksi asuransi, kepemilikan aset produktif/properti, atau tujuan finansial jangka panjang spesifik (pensiun, pendidikan anak, dll). Anggap skor ini sebagai titik awal, bukan diagnosis lengkap.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Tes ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan profesional. Skor & rekomendasi bersifat umum dan belum memperhitungkan kondisi spesifikmu secara lengkap. Selalu lakukan riset sendiri atau konsultasi dengan perencana keuangan berlisensi untuk keputusan besar.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  return 'Rp' + Math.round(num).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+['income','expenses','debt','emergency'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => formatInput(e.target));
+});
+window.addEventListener('DOMContentLoaded', () => {
+  ['income','expenses','debt','emergency'].forEach(id => formatInput(document.getElementById(id)));
+});
+
+function hitungSkor(){
+  const income = parseRupiah(document.getElementById('income').value);
+  const expenses = parseRupiah(document.getElementById('expenses').value);
+  const debt = parseRupiah(document.getElementById('debt').value);
+  const emergency = parseRupiah(document.getElementById('emergency').value);
+
+  if(income <= 0){
+    alert('Isi pendapatan bulanan dulu ya.');
+    return;
+  }
+
+  const savingsRate = ((income - expenses) / income) * 100;
+  const dti = (debt / income) * 100;
+  const efMonths = expenses > 0 ? (emergency / expenses) : 0;
+
+  const savingsScore = Math.max(Math.min((savingsRate / 20) * 40, 40), 0);
+  const dtiScore = Math.max(30 - (dti / 35) * 30, 0);
+  const efScore = Math.max(Math.min((efMonths / 6) * 30, 30), 0);
+
+  const totalScore = Math.round(savingsScore + dtiScore + efScore);
+
+  let category, descText, catClass;
+  if(totalScore >= 80){
+    category = 'Sangat Sehat 💪'; catClass='sangat-sehat';
+    descText = 'Ketiga indikator dalam kondisi baik. Saatnya fokus mengoptimalkan investasi & pertumbuhan aset jangka panjang.';
+  } else if(totalScore >= 60){
+    category = 'Cukup Sehat 👍'; catClass='cukup-sehat';
+    descText = 'Dasarnya sudah kuat. Cek area dengan skor terendah di bawah untuk perbaikan lebih lanjut.';
+  } else if(totalScore >= 40){
+    category = 'Waspada ⚠️'; catClass='waspada';
+    descText = 'Ada celah signifikan di salah satu indikator. Perlu perhatian dalam beberapa bulan ke depan.';
+  } else {
+    category = 'Bahaya 🚨'; catClass='bahaya';
+    descText = 'Lebih dari satu indikator dalam kondisi rawan. Prioritaskan stabilisasi sebelum tujuan finansial lain.';
+  }
+
+  document.getElementById('scoreNum').textContent = totalScore;
+  document.getElementById('scoreRing').style.setProperty('--pct', totalScore);
+  const catEl = document.getElementById('scoreCategory');
+  catEl.textContent = category;
+  catEl.className = 'score-category ' + catClass;
+  document.getElementById('scoreDesc').textContent = descText;
+
+  document.getElementById('savingsRateVal').textContent = savingsRate.toFixed(1) + '%';
+  document.getElementById('savingsBar').style.width = Math.min(Math.max(savingsRate,0),100) + '%';
+  document.getElementById('dtiVal').textContent = dti.toFixed(1) + '%';
+  document.getElementById('dtiBar').style.width = Math.min(dti,100) + '%';
+  document.getElementById('efVal').textContent = efMonths.toFixed(1) + ' bln';
+  document.getElementById('efBar').style.width = Math.min((efMonths/6)*100,100) + '%';
+
+  // Tips based on weakest areas
+  const tips = [];
+  if(savingsRate < 20){
+    tips.push(`Savings rate kamu ${savingsRate.toFixed(1)}% — coba cari celah pengeluaran yang bisa dipangkas untuk mendekati target 20%.`);
+  }
+  if(dti > 30){
+    tips.push(`DTI kamu ${dti.toFixed(1)}% — pertimbangkan strategi melunasi utang (snowball/avalanche) sebelum menambah cicilan baru.`);
+  }
+  if(efMonths < 6){
+    tips.push(`Dana darurat baru cukup untuk ${efMonths.toFixed(1)} bulan — prioritaskan menabung sampai minimal 3-6 bulan pengeluaran sebelum agresif investasi.`);
+  }
+  if(tips.length === 0){
+    tips.push('Semua indikator utama sudah di zona sehat — pertimbangkan diversifikasi investasi atau tingkatkan target finansial jangka panjang (FIRE, dana pendidikan, dll).');
+  }
+  document.getElementById('tipsList').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

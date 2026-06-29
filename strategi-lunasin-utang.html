@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Strategi Lunasin Utang — Snowball vs Avalanche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --bg-alt:#1A1A1A; --accent:#F2EE44;
+    --white:#FFFFFF; --muted:#888888; --line:#333333; --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:'Inter', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  a{color:var(--accent);}
+
+  .topnav{border-bottom:1px solid var(--line); padding:18px 0;}
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+
+  .hero{padding:70px 0 60px; border-bottom:2px solid var(--accent);}
+  .tag{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:8px 14px; margin-bottom:28px;}
+  .hero h1{font-size:clamp(32px, 6vw, 56px); color:var(--white);}
+  .hero h1 span{color:var(--accent);}
+  .hero p{margin-top:20px; max-width:640px; color:var(--muted); font-size:18px;}
+  .hero .cta{margin-top:32px; display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:var(--black); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px; padding:14px 28px; border-radius:999px; text-decoration:none; cursor:pointer; border:none;}
+
+  section{padding:60px 0; border-bottom:1px solid var(--line);}
+  .label{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; margin-bottom:20px;}
+  section h2{font-size:clamp(26px, 4vw, 34px); margin-bottom:18px;}
+  section > .wrap > p.lead{color:var(--muted); font-size:17px; max-width:680px; margin-bottom:36px;}
+
+  .grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  @media (max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .card{border:1px solid var(--line); padding:24px;}
+  .card h3{font-size:18px; margin-bottom:8px; color:var(--white);}
+  .card p{color:var(--muted); font-size:15px;}
+  .card .stat{margin-top:14px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--accent);}
+
+  .steps{display:flex; flex-direction:column; gap:0;}
+  .step{display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line);}
+  .step:first-child{border-top:none;}
+  .step .n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; color:var(--accent); min-width:40px;}
+  .step h4{font-size:16px; color:var(--white); margin-bottom:6px;}
+  .step p{color:var(--muted); font-size:15px;}
+
+  .calc-box{background:var(--bg-alt); border:1px solid var(--line); padding:36px;}
+  @media (max-width:680px){ .calc-box{padding:18px;} }
+
+  .debt-table-wrap{overflow-x:auto;}
+  table.debt-table{width:100%; border-collapse:collapse; font-size:14px; min-width:640px;}
+  table.debt-table th{
+    text-align:left; padding:10px 10px; font-size:12px; text-transform:uppercase; letter-spacing:.5px;
+    color:var(--muted); border-bottom:1px solid var(--line); font-weight:600;
+  }
+  table.debt-table td{padding:8px 10px; border-bottom:1px solid var(--line);}
+  table.debt-table input{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--white);
+    font-family:'Inter',sans-serif; font-size:14px; padding:8px 10px; outline:none;
+  }
+  table.debt-table input.name-input{font-family:'Space Grotesk',sans-serif; font-weight:600;}
+  .remove-btn{
+    background:none; border:1px solid var(--line); color:var(--muted); width:32px; height:32px;
+    cursor:pointer; font-size:16px; line-height:1;
+  }
+  .remove-btn:hover{ border-color:#E84C3D; color:#E84C3D; }
+
+  .add-debt-btn{
+    margin-top:14px; background:none; border:1px dashed var(--line); color:var(--muted);
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; padding:12px 20px; cursor:pointer; width:100%;
+  }
+  .add-debt-btn:hover{ border-color:var(--accent); color:var(--accent); }
+
+  .field{margin-top:24px; max-width:340px;}
+  .field label{display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500;}
+  .input-row{position:relative; display:flex; align-items:center; border:1px solid var(--line); background:var(--bg);}
+  .input-row .prefix{padding:0 14px; color:var(--muted); font-size:15px; border-right:1px solid var(--line); height:48px; display:flex; align-items:center;}
+  .input-row input[type=text]{
+    flex:1; background:transparent; border:none; outline:none; color:var(--white);
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; padding:0 14px; height:48px; width:100%;
+  }
+
+  .btn-calc{
+    width:100%; margin-top:28px; background:var(--accent); color:var(--black); border:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; padding:16px; cursor:pointer; letter-spacing:.3px;
+  }
+  .btn-calc:hover{filter:brightness(1.05);}
+
+  .results{margin-top:36px; display:none;}
+  .results.show{display:block;}
+
+  .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:28px;}
+  @media (max-width:680px){ .compare-grid{grid-template-columns:1fr;} }
+  .strategy-card{border:2px solid var(--line); padding:26px;}
+  .strategy-card.winner{border-color:var(--accent);}
+  .strategy-card h3{font-size:20px; margin-bottom:4px; color:var(--white);}
+  .strategy-card .winner-tag{
+    display:inline-block; background:var(--accent); color:var(--black); font-size:11px; font-weight:700;
+    letter-spacing:.5px; text-transform:uppercase; padding:4px 10px; margin-bottom:14px;
+  }
+  .strategy-card .stat-row{display:flex; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line); font-size:14px;}
+  .strategy-card .stat-row:first-of-type{border-top:none;}
+  .strategy-card .stat-row .v{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent);}
+  .strategy-card .order{margin-top:14px; font-size:13px; color:var(--muted);}
+  .strategy-card .order ol{margin-left:18px; margin-top:6px;}
+  .strategy-card .order li{margin-bottom:4px; color:var(--white);}
+
+  .breakdown-note{margin-top:8px; font-size:14px; color:var(--muted); font-style:italic; border-left:3px solid var(--accent); padding-left:14px;}
+
+  .formula-box{
+    background:var(--accent); color:var(--black); font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:clamp(13px,2vw,16px); padding:16px 20px; margin:16px 0; display:inline-block;
+  }
+  .logic-block{margin-bottom:36px;}
+  .logic-block h3{font-size:20px; color:var(--white); margin-bottom:10px;}
+  .logic-block p{color:var(--muted); font-size:15px; max-width:720px;}
+  table.assump{width:100%; border-collapse:collapse; margin-top:18px; font-size:14px;}
+  table.assump th{background:var(--accent); color:var(--black); text-align:left; padding:10px 14px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
+  table.assump td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--white);}
+  table.assump tr:nth-child(even) td{background:var(--bg-alt);}
+
+  footer{padding:50px 0 70px; text-align:center;}
+  footer .disclaimer{font-size:13px; color:var(--muted); max-width:620px; margin:0 auto 18px; font-style:italic;}
+  footer .handle{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent); font-size:15px;}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Strategi Lunasin Utang</span>
+      <h1>Lunasin yang <span>kecil</span> dulu, atau yang <span>bunganya gede</span> dulu?</h1>
+      <p>Snowball dan Avalanche adalah dua strategi paling populer untuk melunasi banyak utang sekaligus. Kalkulator ini simulasikan keduanya dengan angka utangmu sendiri, biar kamu tahu pasti mana yang lebih cocok.</p>
+      <a href="#calculator" class="cta">Bandingkan strategi ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background">
+    <div class="wrap">
+      <span class="label">Kenapa Ini Penting</span>
+      <h2>Dua strategi, dua filosofi berbeda</h2>
+      <p class="lead">Kalau kamu punya lebih dari satu utang (kartu kredit, KTA, pinjol, cicilan motor, dll), urutan pelunasan ternyata berpengaruh besar ke total bunga yang dibayar DAN ke motivasimu buat bertahan sampai lunas semua.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>❄️ Debt Snowball</h3>
+          <p>Lunasin utang dengan SALDO TERKECIL dulu, berapapun bunganya. Begitu lunas, dana yang tadinya buat bayar utang itu "menggelinding" jadi tambahan ekstra untuk utang berikutnya.</p>
+          <div class="stat">Kelebihan: kemenangan cepat → motivasi terjaga</div>
+        </div>
+        <div class="card">
+          <h3>🏔️ Debt Avalanche</h3>
+          <p>Lunasin utang dengan BUNGA TERTINGGI dulu, berapapun saldonya. Secara matematis ini cara yang paling hemat total bunga.</p>
+          <div class="stat">Kelebihan: total bunga paling kecil, lunas lebih cepat (biasanya)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>3 langkah</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div><h4>Daftarkan semua utangmu</h4><p>Isi nama, sisa saldo, bunga per tahun, dan pembayaran minimum tiap utang. Tambah baris sebanyak yang dibutuhkan.</p></div></div>
+        <div class="step"><div class="n">02</div><div><h4>Isi dana ekstra yang bisa dialokasikan tiap bulan</h4><p>Di luar total pembayaran minimum semua utang — ini yang dipakai untuk mengakselerasi salah satu utang sesuai strategi.</p></div></div>
+        <div class="step"><div class="n">03</div><div><h4>Klik hitung & bandingkan</h4><p>Kalkulator mensimulasikan kedua strategi bulan per bulan dan menunjukkan mana yang lebih cepat/hemat untuk kombinasi utangmu.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Kalkulator</span>
+      <h2>Daftar utangmu</h2>
+      <p class="lead">Isi atau sesuaikan baris di bawah sesuai utang yang kamu punya.</p>
+
+      <div class="calc-box">
+        <div class="debt-table-wrap">
+          <table class="debt-table" id="debtTable">
+            <thead>
+              <tr>
+                <th style="width:24%">Nama Utang</th>
+                <th style="width:22%">Sisa Saldo (Rp)</th>
+                <th style="width:18%">Bunga/Tahun (%)</th>
+                <th style="width:24%">Min. Pembayaran (Rp/bln)</th>
+                <th style="width:8%"></th>
+              </tr>
+            </thead>
+            <tbody id="debtTableBody"></tbody>
+          </table>
+        </div>
+        <button class="add-debt-btn" onclick="addDebtRow()">+ Tambah Utang</button>
+
+        <div class="field">
+          <label for="extraBudget">Dana ekstra untuk akselerasi per bulan</label>
+          <div class="input-row">
+            <span class="prefix">Rp</span>
+            <input type="text" id="extraBudget" inputmode="numeric" value="1000000">
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="hitungStrategi()">Bandingkan Snowball vs Avalanche →</button>
+
+        <div class="results" id="results">
+          <div class="compare-grid">
+            <div class="strategy-card" id="snowballCard">
+              <div class="winner-tag" id="snowballWinnerTag" style="display:none;">Tercepat / Termurah</div>
+              <h3>❄️ Snowball</h3>
+              <div class="stat-row"><span>Lunas dalam</span><span class="v" id="snowballMonths">–</span></div>
+              <div class="stat-row"><span>Total bunga dibayar</span><span class="v" id="snowballInterest">–</span></div>
+              <div class="order">
+                Urutan pelunasan:
+                <ol id="snowballOrder"></ol>
+              </div>
+            </div>
+            <div class="strategy-card" id="avalancheCard">
+              <div class="winner-tag" id="avalancheWinnerTag" style="display:none;">Tercepat / Termurah</div>
+              <h3>🏔️ Avalanche</h3>
+              <div class="stat-row"><span>Lunas dalam</span><span class="v" id="avalancheMonths">–</span></div>
+              <div class="stat-row"><span>Total bunga dibayar</span><span class="v" id="avalancheInterest">–</span></div>
+              <div class="order">
+                Urutan pelunasan:
+                <ol id="avalancheOrder"></ol>
+              </div>
+            </div>
+          </div>
+          <div class="breakdown-note" id="note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Simulasi</span>
+      <h2>Bagaimana kalkulator ini mensimulasikan pelunasan</h2>
+
+      <div class="logic-block">
+        <h3>1. Urutan ditentukan di awal</h3>
+        <p>Snowball mengurutkan utang dari saldo TERKECIL ke TERBESAR. Avalanche mengurutkan dari bunga TERTINGGI ke TERENDAH. Urutan ini ditetapkan sekali di awal simulasi (pendekatan standar yang dipakai kebanyakan kalkulator serupa).</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>2. Simulasi bulan per bulan</h3>
+        <p>Setiap bulan: semua utang dikenakan bunga berjalan, lalu dibayar minimumnya masing-masing. Sisa dana ekstra dialokasikan penuh ke utang "prioritas" (sesuai urutan strategi) sampai lunas — begitu lunas, sisa dana ekstra "menggelinding" ke utang prioritas berikutnya di bulan yang sama.</p>
+        <div class="formula-box">Saldo Bulan Ini = (Saldo Bulan Lalu × (1 + Bunga/12)) − Pembayaran</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>3. Kenapa Avalanche biasanya menang secara matematis?</h3>
+        <p>Karena dana ekstra diarahkan ke bunga tertinggi lebih dulu, jumlah bunga yang "menumpuk" di utang termahal berhenti lebih cepat. Snowball bisa memakan waktu & biaya sedikit lebih banyak — tapi keuntungannya ada di psikologi: melihat satu utang lunas lebih cepat bisa menjaga motivasi, yang dalam praktiknya sering jadi penentu apakah seseorang konsisten sampai semua utang lunas atau menyerah di tengah jalan.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>4. Asumsi & keterbatasan</h3>
+        <table class="assump">
+          <tr><th>Asumsi</th><th>Penjelasan</th></tr>
+          <tr><td>Urutan tetap dari awal</td><td>Tidak menghitung ulang urutan prioritas di tengah jalan walau saldo berubah seiring waktu</td></tr>
+          <tr><td>Bunga & minimum payment konstan</td><td>Di dunia nyata, bunga kartu kredit/pinjol bisa berubah, dan minimum payment biasanya berbasis persentase saldo (ikut mengecil seiring saldo berkurang)</td></tr>
+          <tr><td>Dana ekstra konsisten tiap bulan</td><td>Simulasi mengasumsikan jumlah dana ekstra yang sama persis setiap bulan sampai semua utang lunas</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Kalkulator ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan profesional. Selalu cek syarat & ketentuan tiap utang (denda telat, biaya tambahan, dll) langsung ke kreditur. Selalu lakukan riset sendiri atau konsultasi dengan perencana keuangan berlisensi sebelum mengambil keputusan besar.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  return 'Rp' + Math.round(num).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+
+let rowCounter = 0;
+function addDebtRow(name, balance, rate, minPay){
+  rowCounter++;
+  const id = rowCounter;
+  const tbody = document.getElementById('debtTableBody');
+  const tr = document.createElement('tr');
+  tr.id = 'debtRow' + id;
+  tr.innerHTML = `
+    <td><input type="text" class="name-input" id="name${id}" value="${name || ''}" placeholder="Nama utang"></td>
+    <td><input type="text" id="balance${id}" inputmode="numeric" value="${balance ? balance.toLocaleString('id-ID') : ''}" placeholder="0"></td>
+    <td><input type="text" id="rate${id}" inputmode="decimal" value="${rate !== undefined ? rate : ''}" placeholder="0"></td>
+    <td><input type="text" id="minpay${id}" inputmode="numeric" value="${minPay ? minPay.toLocaleString('id-ID') : ''}" placeholder="0"></td>
+    <td><button class="remove-btn" onclick="removeDebtRow(${id})">×</button></td>
+  `;
+  tbody.appendChild(tr);
+  document.getElementById('balance'+id).addEventListener('input', e => formatInput(e.target));
+  document.getElementById('minpay'+id).addEventListener('input', e => formatInput(e.target));
+}
+function removeDebtRow(id){
+  const row = document.getElementById('debtRow'+id);
+  if(row) row.remove();
+}
+
+// seed with example rows
+addDebtRow('Kartu Kredit', 5000000, 24, 250000);
+addDebtRow('Pinjaman Online', 15000000, 18, 750000);
+addDebtRow('Cicilan Motor', 8000000, 12, 600000);
+
+document.getElementById('extraBudget').addEventListener('input', e => formatInput(e.target));
+window.addEventListener('DOMContentLoaded', () => formatInput(document.getElementById('extraBudget')));
+
+function collectDebts(){
+  const rows = document.querySelectorAll('#debtTableBody tr');
+  const debts = [];
+  rows.forEach(row => {
+    const id = row.id.replace('debtRow','');
+    const name = document.getElementById('name'+id).value || 'Utang';
+    const balance = parseRupiah(document.getElementById('balance'+id).value);
+    const rate = parseFloat(document.getElementById('rate'+id).value) || 0;
+    const minPay = parseRupiah(document.getElementById('minpay'+id).value);
+    if(balance > 0){
+      debts.push({name, balance, rate, minPay});
+    }
+  });
+  return debts;
+}
+
+function simulate(debts, extraBudget, strategy){
+  // deep copy with remaining balance
+  let list = debts.map(d => ({...d, remaining: d.balance, paidOffMonth: null}));
+
+  if(strategy === 'snowball'){
+    list.sort((a,b) => a.balance - b.balance);
+  } else {
+    list.sort((a,b) => b.rate - a.rate);
+  }
+
+  let month = 0;
+  let totalInterest = 0;
+  const maxMonths = 600; // 50 year cap
+
+  while(list.some(d => d.remaining > 0.5) && month < maxMonths){
+    month++;
+    let extraLeft = extraBudget;
+
+    // accrue interest + minimum payments
+    list.forEach(d => {
+      if(d.remaining <= 0.5) return;
+      const monthlyRate = (d.rate/100)/12;
+      const interest = d.remaining * monthlyRate;
+      totalInterest += interest;
+      d.remaining += interest;
+      const pay = Math.min(d.minPay, d.remaining);
+      d.remaining -= pay;
+    });
+
+    // cascade extra budget to priority order
+    for(const d of list){
+      if(extraLeft <= 0) break;
+      if(d.remaining <= 0.5) continue;
+      const pay = Math.min(extraLeft, d.remaining);
+      d.remaining -= pay;
+      extraLeft -= pay;
+    }
+
+    // record payoff month
+    list.forEach(d => {
+      if(d.remaining <= 0.5 && d.paidOffMonth === null){
+        d.paidOffMonth = month;
+        d.remaining = 0;
+      }
+    });
+  }
+
+  const payoffOrder = [...list].sort((a,b) => (a.paidOffMonth||month) - (b.paidOffMonth||month)).map(d => d.name);
+
+  return {
+    months: month >= maxMonths ? null : month,
+    totalInterest,
+    payoffOrder
+  };
+}
+
+function hitungStrategi(){
+  const debts = collectDebts();
+  const extraBudget = parseRupiah(document.getElementById('extraBudget').value);
+
+  if(debts.length === 0){
+    alert('Isi minimal satu utang dengan saldo lebih dari 0 ya.');
+    return;
+  }
+
+  const totalMinPay = debts.reduce((s,d) => s + d.minPay, 0);
+  if(extraBudget < 0){
+    alert('Dana ekstra tidak boleh negatif.');
+    return;
+  }
+
+  const snowball = simulate(debts, extraBudget, 'snowball');
+  const avalanche = simulate(debts, extraBudget, 'avalanche');
+
+  function renderResult(prefix, result){
+    document.getElementById(prefix+'Months').textContent =
+      result.months ? `${Math.floor(result.months/12)} thn ${result.months%12} bln` : '50+ tahun';
+    document.getElementById(prefix+'Interest').textContent = formatRupiah(result.totalInterest);
+    document.getElementById(prefix+'Order').innerHTML =
+      result.payoffOrder.map(name => `<li>${name}</li>`).join('');
+  }
+  renderResult('snowball', snowball);
+  renderResult('avalanche', avalanche);
+
+  // determine winner (lower total interest = better; tie-break by fewer months)
+  document.getElementById('snowballWinnerTag').style.display = 'none';
+  document.getElementById('avalancheWinnerTag').style.display = 'none';
+  document.getElementById('snowballCard').classList.remove('winner');
+  document.getElementById('avalancheCard').classList.remove('winner');
+
+  let noteText = '';
+  if(Math.abs(snowball.totalInterest - avalanche.totalInterest) < 1000){
+    noteText = 'Untuk kombinasi utangmu, kedua strategi menghasilkan total bunga yang hampir sama — pilih yang paling cocok secara psikologis buatmu.';
+  } else if(avalanche.totalInterest < snowball.totalInterest){
+    document.getElementById('avalancheWinnerTag').style.display = 'inline-block';
+    document.getElementById('avalancheCard').classList.add('winner');
+    const saved = snowball.totalInterest - avalanche.totalInterest;
+    noteText = `Avalanche menghemat ${formatRupiah(saved)} dibanding Snowball untuk kombinasi utangmu. Tapi kalau kamu butuh "kemenangan cepat" buat tetap termotivasi, Snowball tetap valid dengan selisih biaya segitu.`;
+  } else {
+    document.getElementById('snowballWinnerTag').style.display = 'inline-block';
+    document.getElementById('snowballCard').classList.add('winner');
+    noteText = 'Snowball ternyata sama cepat/hemat dengan Avalanche untuk kombinasi utangmu — kemungkinan karena utang dengan saldo terkecil juga memiliki bunga yang relatif tinggi.';
+  }
+
+  if(extraBudget <= 0 && totalMinPay > 0){
+    noteText += ' Catatan: dana ekstra Rp0 berarti percepatan hanya terjadi lewat "snowball" minimum payment yang freed up setelah satu utang lunas.';
+  }
+
+  document.getElementById('note').textContent = noteText;
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

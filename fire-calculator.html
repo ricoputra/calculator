@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator FIRE — Hitung Kebebasan Finansialmu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F;
+    --bg-alt:#1A1A1A;
+    --accent:#F2EE44;
+    --white:#FFFFFF;
+    --muted:#888888;
+    --line:#333333;
+    --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  a{color:var(--accent);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:90px 0 70px;
+    border-bottom:2px solid var(--accent);
+  }
+  .tag{
+    display:inline-block;
+    background:var(--accent);
+    color:var(--black);
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:8px 14px;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(40px, 7vw, 72px);
+    color:var(--white);
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero p{
+    margin-top:20px;
+    max-width:600px;
+    color:var(--muted);
+    font-size:18px;
+  }
+  .hero .cta{
+    margin-top:36px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--accent);
+    color:var(--black);
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    padding:14px 28px;
+    border-radius:999px;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .label{
+    display:inline-block;
+    background:var(--accent);
+    color:var(--black);
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:6px 12px;
+    margin-bottom:20px;
+  }
+  section h2{
+    font-size:clamp(28px, 4vw, 38px);
+    margin-bottom:18px;
+  }
+  section > .wrap > p.lead{
+    color:var(--muted);
+    font-size:17px;
+    max-width:680px;
+    margin-bottom:40px;
+  }
+
+  /* ---------- FIRE TYPES GRID ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+  @media (max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .card{
+    border:1px solid var(--line);
+    padding:24px;
+    position:relative;
+  }
+  .card .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:36px;
+    color:var(--accent);
+    opacity:.35;
+    position:absolute;
+    top:14px;
+    right:18px;
+  }
+  .card h3{
+    font-size:20px;
+    margin-bottom:8px;
+    color:var(--white);
+  }
+  .card p{
+    color:var(--muted);
+    font-size:15px;
+  }
+  .card .stat{
+    margin-top:14px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--accent);
+  }
+
+  /* ---------- STEPS ---------- */
+  .steps{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .step{
+    display:flex;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .step:first-child{border-top:none;}
+  .step .n{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:28px;
+    color:var(--accent);
+    min-width:48px;
+  }
+  .step h4{
+    font-size:18px;
+    color:var(--white);
+    margin-bottom:6px;
+  }
+  .step p{
+    color:var(--muted);
+    font-size:15px;
+  }
+
+  /* ---------- CALCULATOR ---------- */
+  .calc-box{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    padding:36px;
+  }
+  @media (max-width:680px){ .calc-box{padding:24px;} }
+  .calc-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    margin-bottom:8px;
+  }
+  @media (max-width:680px){ .calc-grid{grid-template-columns:1fr;} }
+  .field label{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:8px;
+    font-weight:500;
+  }
+  .field label .hint{
+    color:var(--accent);
+    cursor:help;
+    border-bottom:1px dotted var(--accent);
+  }
+  .input-row{
+    position:relative;
+    display:flex;
+    align-items:center;
+    border:1px solid var(--line);
+    background:var(--bg);
+  }
+  .input-row .prefix{
+    padding:0 14px;
+    color:var(--muted);
+    font-size:15px;
+    border-right:1px solid var(--line);
+    height:48px;
+    display:flex;
+    align-items:center;
+  }
+  .input-row input[type=text], .input-row input[type=number]{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:var(--white);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:17px;
+    padding:0 14px;
+    height:48px;
+    width:100%;
+  }
+  .input-row .suffix{
+    padding:0 14px;
+    color:var(--muted);
+    font-size:14px;
+  }
+  input[type=range]{
+    width:100%;
+    accent-color:var(--accent);
+  }
+  .slider-row{
+    margin-top:10px;
+  }
+  .slider-value{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:6px;
+  }
+
+  .btn-calc{
+    width:100%;
+    margin-top:28px;
+    background:var(--accent);
+    color:var(--black);
+    border:none;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:17px;
+    padding:16px;
+    cursor:pointer;
+    letter-spacing:.3px;
+  }
+  .btn-calc:hover{ filter:brightness(1.05); }
+
+  /* ---------- RESULTS ---------- */
+  #results{
+    margin-top:36px;
+    display:none;
+  }
+  #results.show{display:block;}
+  .result-hero{
+    text-align:center;
+    padding:32px 0 28px;
+    border-top:2px solid var(--accent);
+    border-bottom:2px solid var(--accent);
+    margin-bottom:28px;
+  }
+  .result-hero .small{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .result-hero .big{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(32px,6vw,52px);
+    color:var(--accent);
+  }
+  .result-hero .sub{
+    margin-top:8px;
+    color:var(--white);
+    font-size:15px;
+  }
+  .result-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+  }
+  @media (max-width:680px){ .result-grid{grid-template-columns:1fr;} }
+  .result-card{
+    border:1px solid var(--line);
+    padding:18px;
+  }
+  .result-card .l{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .result-card .v{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:22px;
+    color:var(--white);
+  }
+  .result-card .v.accent{ color:var(--accent); }
+
+  .progress-wrap{
+    margin-top:24px;
+  }
+  .progress-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .progress-bar{
+    height:14px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--accent);
+    width:0%;
+    transition:width .6s ease;
+  }
+
+  .breakdown-note{
+    margin-top:24px;
+    font-size:14px;
+    color:var(--muted);
+    font-style:italic;
+    border-left:3px solid var(--accent);
+    padding-left:14px;
+  }
+
+  /* ---------- FORMULA BLOCK ---------- */
+  .formula-box{
+    background:var(--accent);
+    color:var(--black);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(15px,2.4vw,20px);
+    padding:18px 22px;
+    margin:18px 0;
+    display:inline-block;
+  }
+  .logic-block{
+    margin-bottom:36px;
+  }
+  .logic-block h3{
+    font-size:21px;
+    color:var(--white);
+    margin-bottom:10px;
+  }
+  .logic-block p{
+    color:var(--muted);
+    font-size:15px;
+    max-width:720px;
+  }
+  table.assump{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:18px;
+    font-size:14px;
+  }
+  table.assump th{
+    background:var(--accent);
+    color:var(--black);
+    text-align:left;
+    padding:10px 14px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+  }
+  table.assump td{
+    padding:10px 14px;
+    border-bottom:1px solid var(--line);
+    color:var(--white);
+  }
+  table.assump tr:nth-child(even) td{
+    background:var(--bg-alt);
+  }
+
+  /* ---------- DISCLAIMER / FOOTER ---------- */
+  footer{
+    padding:50px 0 70px;
+    text-align:center;
+  }
+  footer .disclaimer{
+    font-size:13px;
+    color:var(--muted);
+    max-width:600px;
+    margin:0 auto 18px;
+    font-style:italic;
+  }
+  footer .handle{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    color:var(--accent);
+    font-size:15px;
+  }
+  .topnav{ border-bottom:1px solid var(--line); padding:18px 0; }
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">FIRE Indonesia</span>
+      <h1>Kapan kamu bisa <span>berhenti kerja</span> — bukan karena terpaksa, tapi karena udah bebas?</h1>
+      <p>FIRE Calculator ini bantu kamu menghitung angka kebebasan finansial (FIRE Number) kamu, dan berapa lama waktu yang dibutuhkan untuk mencapainya — berdasarkan pengeluaran, tabungan, dan kebiasaan investasi kamu sekarang.</p>
+      <a href="#calculator" class="cta">Mulai hitung sekarang ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ APA ITU FIRE ============ -->
+  <section id="apa-itu">
+    <div class="wrap">
+      <span class="label">Apa Itu FIRE?</span>
+      <h2>FIRE = Financial Independence, Retire Early</h2>
+      <p class="lead">
+        FIRE adalah strategi keuangan di mana kamu menabung dan investasi secara agresif di usia produktif, supaya hasil investasimu bisa menutup biaya hidup — tanpa harus terus-terusan bekerja untuk gaji. Intinya bukan soal "males kerja", tapi soal punya <em>pilihan</em>.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Lean FIRE</h3>
+          <p>Hidup minimalis, target dana lebih kecil. Cocok buat yang nyaman dengan gaya hidup sederhana setelah pensiun dini.</p>
+          <div class="stat">Target: ~Rp1–2 miliar</div>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Fat FIRE</h3>
+          <p>Target dana jauh lebih besar supaya gaya hidup tetap nyaman/mewah tanpa perlu kerja lagi.</p>
+          <div class="stat">Target: Rp5 miliar+</div>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Coast FIRE</h3>
+          <p>Investasi awal udah cukup besar sehingga akan terus tumbuh sendiri sampai usia pensiun — kamu boleh kerja apa aja tanpa perlu nabung lagi.</p>
+          <div class="stat">Fokus: compounding jangka panjang</div>
+        </div>
+        <div class="card">
+          <div class="num">04</div>
+          <h3>Barista FIRE</h3>
+          <p>Dana investasi belum nutup semua biaya hidup, jadi kamu kerja part-time/santai untuk menutup sisanya.</p>
+          <div class="stat">Fokus: semi-pensiun</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>4 langkah, isi kalkulator di bawah</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <div>
+            <h4>Isi pengeluaran bulanan kamu</h4>
+            <p>Total semua kebutuhan: makan, kos/kontrakan, transport, hiburan, dll — bukan gaji, tapi pengeluaran riil per bulan.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <div>
+            <h4>Isi tabungan/investasi yang sudah kamu punya</h4>
+            <p>Total aset investasi sekarang (reksa dana, saham, deposito, dll). Isi 0 kalau belum punya sama sekali.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <div>
+            <h4>Isi nominal investasi rutin per bulan</h4>
+            <p>Berapa yang konsisten kamu sisihkan untuk investasi setiap bulan, di luar dana darurat.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <div>
+            <h4>Atur asumsi return & safe withdrawal rate</h4>
+            <p>Sudah diisi default yang umum dipakai (return 10%/tahun, withdrawal rate 4%) — geser slider kalau mau coba skenario lain.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Kalkulator</span>
+      <h2>Hitung FIRE Number-mu</h2>
+      <p class="lead">Masukkan angka di bawah, lalu klik "Hitung FIRE-ku".</p>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div class="field">
+            <label for="expenses">Pengeluaran bulanan</label>
+            <div class="input-row">
+              <span class="prefix">Rp</span>
+              <input type="text" id="expenses" inputmode="numeric" placeholder="5.000.000" value="5000000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="current">Tabungan/investasi saat ini</label>
+            <div class="input-row">
+              <span class="prefix">Rp</span>
+              <input type="text" id="current" inputmode="numeric" placeholder="0" value="20000000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthly">Investasi rutin per bulan</label>
+            <div class="input-row">
+              <span class="prefix">Rp</span>
+              <input type="text" id="monthly" inputmode="numeric" placeholder="1.000.000" value="3000000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="returnRate">Estimasi return investasi <span class="hint" title="Return historis reksa dana indeks Indonesia rata-rata 10–14%/tahun">(?)</span></label>
+            <div class="input-row" style="border:none; background:none; padding:0;">
+              <input type="range" id="returnRate" min="3" max="20" step="0.5" value="10">
+            </div>
+            <div class="slider-value"><span>Konservatif</span><span id="returnRateVal">10%/tahun</span><span>Agresif</span></div>
+          </div>
+
+          <div class="field">
+            <label for="wRate">Safe withdrawal rate <span class="hint" title="Berapa persen dari total danamu yang ditarik per tahun saat sudah FIRE. 4% = standar Trinity Study.">(?)</span></label>
+            <div class="input-row" style="border:none; background:none; padding:0;">
+              <input type="range" id="wRate" min="2.5" max="6" step="0.5" value="4">
+            </div>
+            <div class="slider-value"><span>Konservatif (2.5%)</span><span id="wRateVal">4%/tahun</span><span>Agresif (6%)</span></div>
+          </div>
+
+          <div class="field">
+            <label for="inflation">Estimasi inflasi tahunan <span class="hint" title="Inflasi Indonesia rata-rata jangka panjang sekitar 3–5%/tahun.">(?)</span></label>
+            <div class="input-row" style="border:none; background:none; padding:0;">
+              <input type="range" id="inflation" min="2" max="8" step="0.25" value="4.76">
+            </div>
+            <div class="slider-value"><span>Rendah</span><span id="inflationVal">4.76%/tahun</span><span>Tinggi</span></div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="hitungFIRE()">Hitung FIRE-ku →</button>
+
+        <div id="results">
+          <div class="result-hero">
+            <div class="small">FIRE Number kamu</div>
+            <div class="big" id="fireNumber">Rp0</div>
+            <div class="sub" id="fireSub"></div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-card">
+              <div class="l">Waktu mencapai FIRE</div>
+              <div class="v accent" id="yearsToFire">–</div>
+            </div>
+            <div class="result-card">
+              <div class="l">Usia FIRE (estimasi)</div>
+              <div class="v" id="ageAtFire">–</div>
+            </div>
+            <div class="result-card">
+              <div class="l">Total kontribusi vs hasil investasi</div>
+              <div class="v" id="contribVsGrowth">–</div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Progress menuju FIRE saat ini</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+
+          <div class="breakdown-note" id="breakdownNote"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA / RUMUS ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Hitungan</span>
+      <h2>Biar nggak cuma "percaya angka" — ini rumusnya</h2>
+
+      <div class="logic-block">
+        <h3>1. FIRE Number = Pengeluaran Tahunan ÷ Safe Withdrawal Rate</h3>
+        <p>Idenya: kalau kamu punya dana investasi sebesar X, dan tiap tahun cuma menarik sekian persen kecil darinya untuk hidup, dananya nggak akan habis — karena pertumbuhan investasi (rata-rata) lebih besar dari penarikanmu.</p>
+        <div class="formula-box">FIRE Number = (Pengeluaran Bulanan × 12) ÷ Withdrawal Rate</div>
+        <p>Dengan withdrawal rate 4% (standar dari <em>Trinity Study</em>), rumus ini sama dengan mengalikan pengeluaran tahunan dengan 25 — karena 1 ÷ 4% = 25. Itu kenapa di banyak konten FIRE kamu sering lihat rumus "×12×25".</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>2. Kenapa Safe Withdrawal Rate penting?</h3>
+        <p>Withdrawal rate yang lebih kecil (misal 3%) artinya dana yang kamu butuhkan jauh lebih besar, tapi lebih aman dari risiko dana habis sebelum waktunya — cocok kalau masa pensiunmu panjang (pensiun dini = puluhan tahun). Withdrawal rate yang lebih besar (5–6%) butuh dana lebih kecil, tapi risikonya naik kalau pasar sedang turun di awal-awal masa pensiun.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>3. Simulasi pertumbuhan dana — compound growth</h3>
+        <p>Kalkulator ini mensimulasikan saldo investasimu bertambah setiap bulan: saldo bulan ini tumbuh sesuai return yang kamu set, lalu ditambah kontribusi rutin bulananmu. Proses ini diulang sampai saldonya menyentuh FIRE Number.</p>
+        <div class="formula-box">Saldo(bulan ke-n) = Saldo(n-1) × (1 + return/12) + Investasi Bulanan</div>
+        <p>Ini yang disebut <em>compounding</em> — bunga/hasil investasimu sendiri ikut "kerja" dan menghasilkan return tambahan, bukan cuma uang yang kamu setor. Makin lama jangka waktunya, makin besar porsi hasil dari compounding dibanding dari setoranmu sendiri.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>4. Asumsi & keterbatasan</h3>
+        <p>Kalkulator ini pakai asumsi sederhana — return tahunan dianggap konstan/rata-rata (padahal di dunia nyata pasar naik-turun setiap tahun), dan tidak otomatis menaikkan target FIRE Number seiring inflasi tahun ke tahun. Slider inflasi di atas hanya jadi referensi pembanding terhadap return investasimu, bukan dimasukkan langsung ke simulasi compounding bulanan.</p>
+        <table class="assump">
+          <tr><th>Asumsi</th><th>Nilai Default</th><th>Sumber/Alasan</th></tr>
+          <tr><td>Return investasi</td><td>10%/tahun</td><td>Rata-rata historis reksa dana indeks Indonesia (10–14%/tahun)</td></tr>
+          <tr><td>Safe withdrawal rate</td><td>4%/tahun</td><td>Trinity Study (1998), standar umum komunitas FIRE global</td></tr>
+          <tr><td>Inflasi</td><td>4,76%/tahun</td><td>Rata-rata inflasi historis Indonesia jangka panjang</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Kalkulator ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan profesional. Hasil sebenarnya bisa berbeda tergantung kondisi pasar, pajak, dan keputusan investasi masing-masing. Selalu lakukan riset sendiri atau konsultasi dengan perencana keuangan berlisensi sebelum mengambil keputusan besar.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  // Indonesian formatting uses "." as a thousands separator (e.g. "5.000.000").
+  // Strip every non-digit character so we don't misread the dots as decimal points.
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  return 'Rp' + Math.round(num).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+
+document.getElementById('expenses').addEventListener('input', e => formatInput(e.target));
+document.getElementById('current').addEventListener('input', e => formatInput(e.target));
+document.getElementById('monthly').addEventListener('input', e => formatInput(e.target));
+
+const returnRateEl = document.getElementById('returnRate');
+const wRateEl = document.getElementById('wRate');
+const inflationEl = document.getElementById('inflation');
+
+function updateSliderLabels(){
+  document.getElementById('returnRateVal').textContent = returnRateEl.value + '%/tahun';
+  document.getElementById('wRateVal').textContent = wRateEl.value + '%/tahun';
+  document.getElementById('inflationVal').textContent = inflationEl.value + '%/tahun';
+}
+returnRateEl.addEventListener('input', updateSliderLabels);
+wRateEl.addEventListener('input', updateSliderLabels);
+inflationEl.addEventListener('input', updateSliderLabels);
+updateSliderLabels();
+
+// initial formatting on load
+window.addEventListener('DOMContentLoaded', () => {
+  formatInput(document.getElementById('expenses'));
+  formatInput(document.getElementById('current'));
+  formatInput(document.getElementById('monthly'));
+});
+
+function hitungFIRE(){
+  const expenses = parseRupiah(document.getElementById('expenses').value);
+  const current = parseRupiah(document.getElementById('current').value);
+  const monthly = parseRupiah(document.getElementById('monthly').value);
+  const annualReturn = parseFloat(returnRateEl.value) / 100;
+  const wRate = parseFloat(wRateEl.value) / 100;
+
+  if(expenses <= 0){
+    alert('Isi pengeluaran bulanan dulu ya.');
+    return;
+  }
+
+  const fireNumber = (expenses * 12) / wRate;
+  const multiplier = (1 / wRate).toFixed(1);
+
+  let balance = current;
+  const monthlyRate = annualReturn / 12;
+  let months = 0;
+  const maxMonths = 1200; // cap at 100 years
+
+  if(balance < fireNumber && monthly <= 0 && monthlyRate <= 0){
+    months = maxMonths; // never reaches
+  } else {
+    while(balance < fireNumber && months < maxMonths){
+      balance = balance * (1 + monthlyRate) + monthly;
+      months++;
+    }
+  }
+
+  const totalContributed = current + (monthly * months);
+  const totalGrowth = Math.max(balance - totalContributed, 0);
+  const progressPct = Math.min((current / fireNumber) * 100, 100);
+
+  // Render
+  document.getElementById('fireNumber').textContent = formatRupiah(fireNumber);
+  document.getElementById('fireSub').textContent =
+    `Berdasarkan pengeluaran ${formatRupiah(expenses)}/bln × 12 ÷ ${(wRate*100).toFixed(1)}% (setara ×${multiplier})`;
+
+  if(months >= maxMonths){
+    document.getElementById('yearsToFire').textContent = '100+ tahun';
+    document.getElementById('breakdownNote').textContent =
+      'Dengan kombinasi angka saat ini, FIRE belum tercapai dalam waktu wajar. Coba naikkan investasi rutin bulanan atau pengeluaran lebih efisien.';
+  } else {
+    const years = Math.floor(months / 12);
+    const remMonths = months % 12;
+    document.getElementById('yearsToFire').textContent =
+      years > 0 ? `${years} thn ${remMonths} bln` : `${remMonths} bulan`;
+    document.getElementById('breakdownNote').textContent =
+      `Simulasi: saldo tumbuh dari ${formatRupiah(current)} menjadi ${formatRupiah(balance)} setelah ${months} bulan, dengan total setoran rutin ${formatRupiah(monthly * months)} ditambah hasil compounding ${formatRupiah(totalGrowth)}.`;
+  }
+
+  document.getElementById('ageAtFire').textContent =
+    months >= maxMonths ? '—' : `+${Math.floor(months/12)} thn dari sekarang`;
+
+  document.getElementById('contribVsGrowth').textContent =
+    `${formatRupiah(totalContributed)} / ${formatRupiah(totalGrowth)}`;
+
+  document.getElementById('progressPct').textContent = progressPct.toFixed(1) + '%';
+  document.getElementById('progressFill').style.width = progressPct.toFixed(1) + '%';
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

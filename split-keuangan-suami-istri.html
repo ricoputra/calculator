@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Split Keuangan Suami-Istri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --bg-alt:#1A1A1A; --accent:#F2EE44;
+    --white:#FFFFFF; --muted:#888888; --line:#333333; --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:'Inter', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+  a{color:var(--accent);}
+
+  .topnav{border-bottom:1px solid var(--line); padding:18px 0;}
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+
+  .hero{padding:70px 0 60px; border-bottom:2px solid var(--accent);}
+  .tag{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:8px 14px; margin-bottom:28px;}
+  .hero h1{font-size:clamp(32px, 6vw, 56px); color:var(--white);}
+  .hero h1 span{color:var(--accent);}
+  .hero p{margin-top:20px; max-width:640px; color:var(--muted); font-size:18px;}
+  .hero .cta{margin-top:32px; display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:var(--black); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px; padding:14px 28px; border-radius:999px; text-decoration:none; cursor:pointer; border:none;}
+
+  section{padding:60px 0; border-bottom:1px solid var(--line);}
+  .label{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; margin-bottom:20px;}
+  section h2{font-size:clamp(26px, 4vw, 34px); margin-bottom:18px;}
+  section > .wrap > p.lead{color:var(--muted); font-size:17px; max-width:680px; margin-bottom:36px;}
+
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  @media (max-width:780px){ .grid{grid-template-columns:1fr;} }
+  .card{border:1px solid var(--line); padding:24px;}
+  .card h3{font-size:17px; margin-bottom:8px; color:var(--white);}
+  .card p{color:var(--muted); font-size:14px;}
+
+  .steps{display:flex; flex-direction:column; gap:0;}
+  .step{display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line);}
+  .step:first-child{border-top:none;}
+  .step .n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; color:var(--accent); min-width:40px;}
+  .step h4{font-size:16px; color:var(--white); margin-bottom:6px;}
+  .step p{color:var(--muted); font-size:15px;}
+
+  .calc-box{background:var(--bg-alt); border:1px solid var(--line); padding:36px;}
+  @media (max-width:680px){ .calc-box{padding:22px;} }
+  .calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:8px;}
+  @media (max-width:680px){ .calc-grid{grid-template-columns:1fr;} }
+  .field label{display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500;}
+  .input-row{position:relative; display:flex; align-items:center; border:1px solid var(--line); background:var(--bg);}
+  .input-row .prefix{padding:0 14px; color:var(--muted); font-size:15px; border-right:1px solid var(--line); height:48px; display:flex; align-items:center;}
+  .input-row input[type=text]{
+    flex:1; background:transparent; border:none; outline:none; color:var(--white);
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; padding:0 14px; height:48px; width:100%;
+  }
+
+  .btn-calc{
+    width:100%; margin-top:28px; background:var(--accent); color:var(--black); border:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; padding:16px; cursor:pointer; letter-spacing:.3px;
+  }
+  .btn-calc:hover{filter:brightness(1.05);}
+
+  .results{margin-top:36px; display:none;}
+  .results.show{display:block;}
+
+  .method-block{margin-bottom:32px; border:1px solid var(--line); padding:24px;}
+  .method-block h3{font-size:18px; color:var(--accent); margin-bottom:4px;}
+  .method-block .desc{font-size:13px; color:var(--muted); margin-bottom:18px;}
+  .couple-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:560px){ .couple-grid{grid-template-columns:1fr;} }
+  .person-card{border:1px solid var(--line); padding:16px; background:var(--bg);}
+  .person-card .name{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--white); margin-bottom:10px;}
+  .person-card .row{display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-top:1px solid var(--line);}
+  .person-card .row:first-of-type{border-top:none;}
+  .person-card .row .v{font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--white);}
+  .person-card .row.leftover .v{color:var(--accent); font-size:16px;}
+
+  .breakdown-note{margin-top:8px; font-size:14px; color:var(--muted); font-style:italic; border-left:3px solid var(--accent); padding-left:14px;}
+
+  .summary-table{margin-top:8px; width:100%; border-collapse:collapse; font-size:14px;}
+  .summary-table th{background:var(--accent); color:var(--black); text-align:left; padding:10px 14px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
+  .summary-table td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--white);}
+  .summary-table tr:nth-child(even) td{background:var(--bg);}
+
+  .formula-box{
+    background:var(--accent); color:var(--black); font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:clamp(13px,2.1vw,16px); padding:16px 20px; margin:16px 0; display:inline-block;
+  }
+  .logic-block{margin-bottom:36px;}
+  .logic-block h3{font-size:20px; color:var(--white); margin-bottom:10px;}
+  .logic-block p{color:var(--muted); font-size:15px; max-width:720px;}
+
+  footer{padding:50px 0 70px; text-align:center;}
+  footer .disclaimer{font-size:13px; color:var(--muted); max-width:620px; margin:0 auto 18px; font-style:italic;}
+  footer .handle{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent); font-size:15px;}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Keuangan Pasangan</span>
+      <h1>50/50, proporsional, atau gabung semua? <span>Lihat dulu angkanya.</span></h1>
+      <p>Perdebatan klasik soal siapa bayar apa biasanya berbasis perasaan, bukan angka. Kalkulator ini hitung 3 metode split keuangan paling umum sekaligus, biar kamu & pasangan bisa diskusi dari data yang sama.</p>
+      <a href="#calculator" class="cta">Bandingkan 3 metode ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background">
+    <div class="wrap">
+      <span class="label">3 Metode Paling Umum</span>
+      <h2>Nggak ada yang "paling benar" — cuma paling cocok</h2>
+      <p class="lead">Masing-masing metode punya filosofi adil yang berbeda. Kalkulator ini menunjukkan hasil konkretnya untuk pendapatan kalian berdua, supaya diskusinya berbasis angka, bukan asumsi.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>⚖️ 50/50</h3>
+          <p>Pengeluaran rumah tangga dibagi rata berapapun selisih pendapatan. Filosofinya: kontribusi setara terlepas dari penghasilan.</p>
+        </div>
+        <div class="card">
+          <h3>📊 Proporsional</h3>
+          <p>Pengeluaran dibagi sesuai persentase pendapatan masing-masing. Yang gajinya lebih besar, menanggung porsi lebih besar.</p>
+        </div>
+        <div class="card">
+          <h3>🤝 Gabung Semua</h3>
+          <p>Semua pendapatan masuk satu pool bersama, semua pengeluaran dibayar dari sana, sisanya jadi tabungan bersama.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>3 angka aja</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div><h4>Isi pendapatan masing-masing</h4><p>Take-home pay bulanan suami & istri.</p></div></div>
+        <div class="step"><div class="n">02</div><div><h4>Isi total pengeluaran rumah tangga bersama</h4><p>Sewa/cicilan rumah, listrik, makan, kebutuhan anak, dll — yang ditanggung bersama (bukan pengeluaran pribadi masing-masing).</p></div></div>
+        <div class="step"><div class="n">03</div><div><h4>Klik hitung & bandingkan</h4><p>Lihat sisa uang pribadi masing-masing di ketiga metode, lalu diskusikan mana yang paling terasa adil buat situasi kalian.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Kalkulator</span>
+      <h2>Bandingkan 3 metode split</h2>
+      <p class="lead">Isi data di bawah, lalu klik hitung.</p>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div class="field">
+            <label for="incomeA">Pendapatan Suami</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="incomeA" inputmode="numeric" value="12000000"></div>
+          </div>
+          <div class="field">
+            <label for="incomeB">Pendapatan Istri</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="incomeB" inputmode="numeric" value="8000000"></div>
+          </div>
+          <div class="field">
+            <label for="householdExpenses">Total pengeluaran rumah tangga bersama</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="householdExpenses" inputmode="numeric" value="10000000"></div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="hitungSplit()">Bandingkan 3 Metode →</button>
+
+        <div class="results" id="results">
+
+          <div class="method-block">
+            <h3>⚖️ Metode 50/50</h3>
+            <div class="desc">Pengeluaran dibagi rata, berapapun selisih pendapatan.</div>
+            <div class="couple-grid">
+              <div class="person-card">
+                <div class="name">Suami</div>
+                <div class="row"><span>Pendapatan</span><span class="v" id="m1_a_income">–</span></div>
+                <div class="row"><span>Kontribusi rumah tangga</span><span class="v" id="m1_a_contrib">–</span></div>
+                <div class="row leftover"><span>Sisa uang pribadi</span><span class="v" id="m1_a_leftover">–</span></div>
+              </div>
+              <div class="person-card">
+                <div class="name">Istri</div>
+                <div class="row"><span>Pendapatan</span><span class="v" id="m1_b_income">–</span></div>
+                <div class="row"><span>Kontribusi rumah tangga</span><span class="v" id="m1_b_contrib">–</span></div>
+                <div class="row leftover"><span>Sisa uang pribadi</span><span class="v" id="m1_b_leftover">–</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-block">
+            <h3>📊 Metode Proporsional</h3>
+            <div class="desc" id="m2_desc">Pengeluaran dibagi sesuai persentase kontribusi pendapatan.</div>
+            <div class="couple-grid">
+              <div class="person-card">
+                <div class="name">Suami</div>
+                <div class="row"><span>Pendapatan</span><span class="v" id="m2_a_income">–</span></div>
+                <div class="row"><span>Kontribusi rumah tangga</span><span class="v" id="m2_a_contrib">–</span></div>
+                <div class="row leftover"><span>Sisa uang pribadi</span><span class="v" id="m2_a_leftover">–</span></div>
+              </div>
+              <div class="person-card">
+                <div class="name">Istri</div>
+                <div class="row"><span>Pendapatan</span><span class="v" id="m2_b_income">–</span></div>
+                <div class="row"><span>Kontribusi rumah tangga</span><span class="v" id="m2_b_contrib">–</span></div>
+                <div class="row leftover"><span>Sisa uang pribadi</span><span class="v" id="m2_b_leftover">–</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-block">
+            <h3>🤝 Metode Gabung Semua</h3>
+            <div class="desc">Semua pendapatan jadi satu pool, pengeluaran dibayar bersama, sisanya jadi tabungan bersama (bukan uang pribadi).</div>
+            <table class="summary-table">
+              <tr><th></th><th>Nominal</th></tr>
+              <tr><td>Total pendapatan gabungan</td><td id="m3_total_income">–</td></tr>
+              <tr><td>Total pengeluaran rumah tangga</td><td id="m3_expenses">–</td></tr>
+              <tr><td>Sisa → Tabungan/Investasi Bersama</td><td id="m3_surplus">–</td></tr>
+            </table>
+          </div>
+
+          <div class="breakdown-note" id="note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Hitungan</span>
+      <h2>Rumus tiap metode</h2>
+
+      <div class="logic-block">
+        <h3>1. Metode 50/50</h3>
+        <div class="formula-box">Kontribusi Masing-Masing = Total Pengeluaran ÷ 2</div>
+        <p>Sisa uang pribadi = pendapatan masing-masing dikurangi kontribusi tersebut. Metode ini bisa terasa kurang adil kalau selisih pendapatan besar — yang berpenghasilan lebih kecil akan punya sisa uang pribadi jauh lebih sedikit (proporsinya).</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>2. Metode Proporsional</h3>
+        <div class="formula-box">Kontribusi = (Pendapatan Individu ÷ Total Pendapatan) × Total Pengeluaran</div>
+        <p>Metode ini menjaga rasio "sisa uang pribadi terhadap pendapatan" relatif setara antara keduanya — yang berpenghasilan lebih besar membayar nominal lebih besar, tapi secara proporsional bebannya setara.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>3. Metode Gabung Semua</h3>
+        <div class="formula-box">Tabungan Bersama = (Pendapatan Suami + Pendapatan Istri) − Total Pengeluaran</div>
+        <p>Metode ini tidak membedakan "uang pribadi" — semuanya dianggap uang keluarga. Cocok untuk pasangan yang merasa lebih nyaman dengan transparansi penuh dan tujuan finansial yang benar-benar digabung.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>Bukan soal matematika — soal apa yang terasa adil</h3>
+        <p>Ketiga metode ini valid secara matematis; yang membedakan adalah filosofi keadilan yang dipegang masing-masing pasangan. Beberapa pasangan menggabungkan elemen dari beberapa metode (misal: pengeluaran rumah tangga proporsional, tapi tabungan investasi gabung semua) — kalkulator ini cuma starting point untuk diskusi, bukan jawaban final.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Kalkulator ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan atau pernikahan profesional. Keputusan pembagian keuangan rumah tangga sebaiknya didiskusikan terbuka antara pasangan, mempertimbangkan faktor selain angka semata.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  const sign = num < 0 ? '-' : '';
+  return sign + 'Rp' + Math.round(Math.abs(num)).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+['incomeA','incomeB','householdExpenses'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => formatInput(e.target));
+});
+window.addEventListener('DOMContentLoaded', () => {
+  ['incomeA','incomeB','householdExpenses'].forEach(id => formatInput(document.getElementById(id)));
+});
+
+function hitungSplit(){
+  const incomeA = parseRupiah(document.getElementById('incomeA').value);
+  const incomeB = parseRupiah(document.getElementById('incomeB').value);
+  const expenses = parseRupiah(document.getElementById('householdExpenses').value);
+  const totalIncome = incomeA + incomeB;
+
+  if(totalIncome <= 0){
+    alert('Isi pendapatan suami dan/atau istri dulu ya.');
+    return;
+  }
+
+  // Method 1: 50/50
+  const m1_contrib = expenses / 2;
+  document.getElementById('m1_a_income').textContent = formatRupiah(incomeA);
+  document.getElementById('m1_a_contrib').textContent = formatRupiah(m1_contrib);
+  document.getElementById('m1_a_leftover').textContent = formatRupiah(incomeA - m1_contrib);
+  document.getElementById('m1_b_income').textContent = formatRupiah(incomeB);
+  document.getElementById('m1_b_contrib').textContent = formatRupiah(m1_contrib);
+  document.getElementById('m1_b_leftover').textContent = formatRupiah(incomeB - m1_contrib);
+
+  // Method 2: Proportional
+  const pctA = totalIncome > 0 ? incomeA/totalIncome : 0.5;
+  const pctB = 1 - pctA;
+  const m2_contrib_a = expenses * pctA;
+  const m2_contrib_b = expenses * pctB;
+  document.getElementById('m2_desc').textContent =
+    `Suami menanggung ${(pctA*100).toFixed(0)}%, istri menanggung ${(pctB*100).toFixed(0)}% — sesuai proporsi kontribusi pendapatan.`;
+  document.getElementById('m2_a_income').textContent = formatRupiah(incomeA);
+  document.getElementById('m2_a_contrib').textContent = formatRupiah(m2_contrib_a);
+  document.getElementById('m2_a_leftover').textContent = formatRupiah(incomeA - m2_contrib_a);
+  document.getElementById('m2_b_income').textContent = formatRupiah(incomeB);
+  document.getElementById('m2_b_contrib').textContent = formatRupiah(m2_contrib_b);
+  document.getElementById('m2_b_leftover').textContent = formatRupiah(incomeB - m2_contrib_b);
+
+  // Method 3: Joint pool
+  const surplus = totalIncome - expenses;
+  document.getElementById('m3_total_income').textContent = formatRupiah(totalIncome);
+  document.getElementById('m3_expenses').textContent = formatRupiah(expenses);
+  document.getElementById('m3_surplus').textContent = formatRupiah(surplus);
+
+  const m1_leftover_a = incomeA - m1_contrib;
+  const m1_leftover_b = incomeB - m1_contrib;
+  let noteText = '';
+  if(Math.abs(incomeA - incomeB) > 0.01 * totalIncome){
+    noteText = `Karena ada selisih pendapatan, metode 50/50 membuat sisa uang pribadi ${incomeA > incomeB ? 'suami' : 'istri'} terasa jauh lebih lega secara proporsional dibanding metode Proporsional — bandingkan langsung di atas untuk lihat selisihnya.`;
+  } else {
+    noteText = 'Karena pendapatan suami & istri relatif setara, hasil metode 50/50 dan Proporsional kemungkinan hampir sama.';
+  }
+  document.getElementById('note').textContent = noteText;
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

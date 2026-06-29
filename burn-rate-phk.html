@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Burn Rate — Tahan Berapa Bulan Kalau Kena PHK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --bg-alt:#1A1A1A; --accent:#F2EE44;
+    --white:#FFFFFF; --muted:#888888; --line:#333333; --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:'Inter', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  a{color:var(--accent);}
+
+  .topnav{border-bottom:1px solid var(--line); padding:18px 0;}
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+
+  .hero{padding:70px 0 60px; border-bottom:2px solid var(--accent);}
+  .tag{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:8px 14px; margin-bottom:28px;}
+  .hero h1{font-size:clamp(32px, 6vw, 56px); color:var(--white);}
+  .hero h1 span{color:var(--accent);}
+  .hero p{margin-top:20px; max-width:640px; color:var(--muted); font-size:18px;}
+  .hero .cta{margin-top:32px; display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:var(--black); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px; padding:14px 28px; border-radius:999px; text-decoration:none; cursor:pointer; border:none;}
+
+  section{padding:60px 0; border-bottom:1px solid var(--line);}
+  .label{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; margin-bottom:20px;}
+  section h2{font-size:clamp(26px, 4vw, 34px); margin-bottom:18px;}
+  section > .wrap > p.lead{color:var(--muted); font-size:17px; max-width:680px; margin-bottom:36px;}
+
+  .grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  @media (max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .card{border:1px solid var(--line); padding:24px;}
+  .card h3{font-size:18px; margin-bottom:8px; color:var(--white);}
+  .card p{color:var(--muted); font-size:15px;}
+
+  .steps{display:flex; flex-direction:column; gap:0;}
+  .step{display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line);}
+  .step:first-child{border-top:none;}
+  .step .n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; color:var(--accent); min-width:40px;}
+  .step h4{font-size:16px; color:var(--white); margin-bottom:6px;}
+  .step p{color:var(--muted); font-size:15px;}
+
+  .calc-box{background:var(--bg-alt); border:1px solid var(--line); padding:36px;}
+  @media (max-width:680px){ .calc-box{padding:22px;} }
+  .calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:8px;}
+  @media (max-width:680px){ .calc-grid{grid-template-columns:1fr;} }
+  .field label{display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500;}
+  .field label .hint{color:var(--accent); cursor:help; border-bottom:1px dotted var(--accent);}
+  .input-row{position:relative; display:flex; align-items:center; border:1px solid var(--line); background:var(--bg);}
+  .input-row .prefix{padding:0 14px; color:var(--muted); font-size:15px; border-right:1px solid var(--line); height:48px; display:flex; align-items:center;}
+  .input-row input[type=text]{
+    flex:1; background:transparent; border:none; outline:none; color:var(--white);
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; padding:0 14px; height:48px; width:100%;
+  }
+
+  .btn-calc{
+    width:100%; margin-top:28px; background:var(--accent); color:var(--black); border:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; padding:16px; cursor:pointer; letter-spacing:.3px;
+  }
+  .btn-calc:hover{filter:brightness(1.05);}
+
+  .results{margin-top:36px; display:none;}
+  .results.show{display:block;}
+  .result-hero{text-align:center; padding:32px 0 28px; border-top:2px solid var(--accent); border-bottom:2px solid var(--accent); margin-bottom:28px;}
+  .result-hero .small{font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:10px;}
+  .result-hero .big{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5.5vw,46px); color:var(--accent);}
+  .result-hero .sub{margin-top:8px; color:var(--white); font-size:15px;}
+  .result-hero .status-pill{display:inline-block; margin-top:14px; padding:6px 16px; border-radius:999px; font-size:13px; font-weight:600;}
+  .status-pill.aman{background:var(--accent); color:var(--black);}
+  .status-pill.waspada{background:#F2A93B; color:var(--black);}
+  .status-pill.bahaya{background:#E84C3D; color:var(--white);}
+
+  .result-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  @media (max-width:680px){ .result-grid{grid-template-columns:1fr;} }
+  .result-card{border:1px solid var(--line); padding:18px;}
+  .result-card .l{font-size:13px; color:var(--muted); margin-bottom:6px;}
+  .result-card .v{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; color:var(--white);}
+  .result-card .v.accent{color:var(--accent);}
+
+  .cut-table{margin-top:28px; width:100%; border-collapse:collapse; font-size:14px;}
+  .cut-table th{background:var(--accent); color:var(--black); text-align:left; padding:10px 14px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
+  .cut-table td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--white);}
+  .cut-table tr:nth-child(even) td{background:var(--bg);}
+  .cut-table tr.highlight td{background:rgba(242,238,68,0.12); font-weight:600;}
+
+  .breakdown-note{margin-top:24px; font-size:14px; color:var(--muted); font-style:italic; border-left:3px solid var(--accent); padding-left:14px;}
+
+  .formula-box{
+    background:var(--accent); color:var(--black); font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:clamp(13px,2.1vw,17px); padding:16px 20px; margin:16px 0; display:inline-block;
+  }
+  .logic-block{margin-bottom:36px;}
+  .logic-block h3{font-size:20px; color:var(--white); margin-bottom:10px;}
+  .logic-block p{color:var(--muted); font-size:15px; max-width:720px;}
+  table.assump{width:100%; border-collapse:collapse; margin-top:18px; font-size:14px;}
+  table.assump th{background:var(--accent); color:var(--black); text-align:left; padding:10px 14px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
+  table.assump td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--white);}
+  table.assump tr:nth-child(even) td{background:var(--bg-alt);}
+
+  footer{padding:50px 0 70px; text-align:center;}
+  footer .disclaimer{font-size:13px; color:var(--muted); max-width:620px; margin:0 auto 18px; font-style:italic;}
+  footer .handle{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent); font-size:15px;}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Burn Rate</span>
+      <h1>Kalau besok kena PHK, kamu tahan <span>berapa bulan?</span></h1>
+      <p>Bukan pertanyaan buat nakut-nakutin — ini pertanyaan yang seharusnya kamu tahu jawabannya SEBELUM hal itu terjadi. Kalkulator ini hitung berapa lama tabunganmu bisa menutupi hidup tanpa pemasukan.</p>
+      <a href="#calculator" class="cta">Cek burn rate-mu ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background">
+    <div class="wrap">
+      <span class="label">Kenapa Ini Penting</span>
+      <h2>"Burn rate" — istilah startup yang berlaku juga buat keuanganmu</h2>
+      <p class="lead">
+        Di dunia startup, burn rate adalah seberapa cepat perusahaan menghabiskan kas sebelum kehabisan uang. Konsep yang sama berlaku untuk keuangan pribadi — terutama relevan di tengah situasi PHK yang bisa terjadi tiba-tiba pada siapa saja.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>⏳ Kenapa perlu tahu angkanya</h3>
+          <p>Tahu pasti "tahan berapa bulan" mengubah PHK dari skenario panik jadi skenario yang bisa direncanakan — kamu jadi tahu seberapa mendesak harus mencari kerja baru, dan kapan harus mulai memangkas pengeluaran.</p>
+        </div>
+        <div class="card">
+          <h3>✂️ Dua tombol yang bisa ditarik</h3>
+          <p>Kalau dana terbatas, ada dua cara memperpanjang waktu bertahan: menambah dana (pesangon, side income) atau memangkas pengeluaran. Kalkulator ini menunjukkan dampak konkret dari masing-masing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>4 langkah</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div><h4>Isi total dana likuid yang dimiliki</h4><p>Tabungan, deposito, atau aset yang bisa dicairkan cepat tanpa rugi besar — bukan investasi jangka panjang seperti saham/reksa dana saham.</p></div></div>
+        <div class="step"><div class="n">02</div><div><h4>Isi estimasi pesangon (kalau ada)</h4><p>Sesuai aturan pesangon yang berlaku di perusahaanmu — isi 0 kalau tidak yakin atau tidak ada.</p></div></div>
+        <div class="step"><div class="n">03</div><div><h4>Isi total pengeluaran bulanan</h4><p>Semua kebutuhan rutin — makan, tempat tinggal, transport, cicilan, dll.</p></div></div>
+        <div class="step"><div class="n">04</div><div><h4>Isi pemasukan lain yang masih ada (kalau ada)</h4><p>Side income, hasil sewa, atau pemasukan pasangan yang tetap ada walau kamu kena PHK. Isi 0 kalau tidak ada.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Kalkulator</span>
+      <h2>Hitung berapa lama kamu bisa bertahan</h2>
+      <p class="lead">Isi data di bawah, lalu klik hitung.</p>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div class="field">
+            <label for="savings">Total dana likuid yang dimiliki</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="savings" inputmode="numeric" value="30000000"></div>
+          </div>
+          <div class="field">
+            <label for="severance">Estimasi pesangon (kalau kena PHK)</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="severance" inputmode="numeric" value="10000000"></div>
+          </div>
+          <div class="field">
+            <label for="expenses">Total pengeluaran bulanan</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="expenses" inputmode="numeric" value="6000000"></div>
+          </div>
+          <div class="field">
+            <label for="otherIncome">Pemasukan lain yang masih ada per bulan</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="otherIncome" inputmode="numeric" value="0"></div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="hitungBurnRate()">Hitung Burn Rate →</button>
+
+        <div class="results" id="results">
+          <div class="result-hero">
+            <div class="small">Kamu Bisa Bertahan Selama</div>
+            <div class="big" id="survivalMonths">0 bulan</div>
+            <div class="sub" id="survivalSub"></div>
+            <div class="status-pill" id="statusPill">–</div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-card">
+              <div class="l">Total dana tersedia</div>
+              <div class="v" id="totalAvailable">–</div>
+            </div>
+            <div class="result-card">
+              <div class="l">Net burn per bulan</div>
+              <div class="v accent" id="netBurn">–</div>
+            </div>
+          </div>
+
+          <table class="cut-table" id="cutTable"></table>
+
+          <div class="breakdown-note" id="note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Hitungan</span>
+      <h2>Rumus sederhana, tapi jarang dihitung orang</h2>
+
+      <div class="logic-block">
+        <h3>1. Total dana yang tersedia</h3>
+        <div class="formula-box">Total Dana = Dana Likuid + Estimasi Pesangon</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>2. Net burn per bulan</h3>
+        <p>Ini adalah seberapa cepat dana terkuras tiap bulan, setelah dikurangi pemasukan lain yang masih ada (kalau ada).</p>
+        <div class="formula-box">Net Burn = Pengeluaran Bulanan − Pemasukan Lain</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>3. Berapa bulan bertahan</h3>
+        <div class="formula-box">Bulan Bertahan = Total Dana ÷ Net Burn</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>4. Kenapa ada tabel "kalau pengeluaran dipangkas"?</h3>
+        <p>Memangkas pengeluaran punya efek langsung dan proporsional terhadap berapa lama dana bertahan — tabel ini menunjukkan secara konkret berapa bulan tambahan yang bisa kamu dapat dari setiap tingkat penghematan, supaya keputusan "potong pengeluaran" terasa lebih nyata, bukan cuma saran abstrak.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>5. Standar umum dana darurat</h3>
+        <table class="assump">
+          <tr><th>Bulan Bertahan</th><th>Kategori</th></tr>
+          <tr><td>&lt; 3 bulan</td><td>Bahaya — rentan terhadap gangguan finansial mendadak</td></tr>
+          <tr><td>3 – 6 bulan</td><td>Waspada — cukup untuk situasi standar, tapi masih bisa diperkuat</td></tr>
+          <tr><td>&gt; 6 bulan</td><td>Aman — sesuai standar dana darurat yang umum direkomendasikan</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Kalkulator ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan profesional. Perhitungan pesangon aktual mengikuti UU Ketenagakerjaan yang berlaku dan kebijakan masing-masing perusahaan. Selalu lakukan riset sendiri atau konsultasi dengan perencana keuangan berlisensi untuk keputusan besar.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  return 'Rp' + Math.round(num).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+['savings','severance','expenses','otherIncome'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => formatInput(e.target));
+});
+window.addEventListener('DOMContentLoaded', () => {
+  ['savings','severance','expenses','otherIncome'].forEach(id => formatInput(document.getElementById(id)));
+});
+
+function hitungBurnRate(){
+  const savings = parseRupiah(document.getElementById('savings').value);
+  const severance = parseRupiah(document.getElementById('severance').value);
+  const expenses = parseRupiah(document.getElementById('expenses').value);
+  const otherIncome = parseRupiah(document.getElementById('otherIncome').value);
+
+  if(expenses <= 0){
+    alert('Isi pengeluaran bulanan dulu ya.');
+    return;
+  }
+
+  const totalAvailable = savings + severance;
+  const netBurn = Math.max(expenses - otherIncome, 0);
+
+  let months;
+  if(netBurn <= 0){
+    months = Infinity;
+  } else {
+    months = totalAvailable / netBurn;
+  }
+
+  document.getElementById('totalAvailable').textContent = formatRupiah(totalAvailable);
+  document.getElementById('netBurn').textContent = formatRupiah(netBurn) + '/bln';
+
+  const pill = document.getElementById('statusPill');
+  if(months === Infinity){
+    document.getElementById('survivalMonths').textContent = 'Tanpa Batas';
+    document.getElementById('survivalSub').textContent = 'Pemasukan lainmu sudah menutupi seluruh pengeluaran bulanan — dana likuidmu tidak akan terkuras.';
+    pill.textContent = 'Aman';
+    pill.className = 'status-pill aman';
+  } else {
+    document.getElementById('survivalMonths').textContent = months.toFixed(1) + ' bulan';
+    document.getElementById('survivalSub').textContent =
+      `Dengan dana ${formatRupiah(totalAvailable)} dan net burn ${formatRupiah(netBurn)}/bulan, dana ini akan habis dalam ${months.toFixed(1)} bulan.`;
+    if(months >= 6){
+      pill.textContent = 'Aman'; pill.className = 'status-pill aman';
+    } else if(months >= 3){
+      pill.textContent = 'Waspada'; pill.className = 'status-pill waspada';
+    } else {
+      pill.textContent = 'Bahaya'; pill.className = 'status-pill bahaya';
+    }
+  }
+
+  // Expense cut scenario table
+  const cuts = [0, 10, 20, 30];
+  let rows = '<tr><th>Skenario</th><th>Pengeluaran Baru</th><th>Bulan Bertahan</th></tr>';
+  cuts.forEach(cutPct => {
+    const newExpenses = expenses * (1 - cutPct/100);
+    const newBurn = Math.max(newExpenses - otherIncome, 0);
+    const newMonths = newBurn <= 0 ? Infinity : totalAvailable / newBurn;
+    const rowClass = cutPct === 0 ? 'highlight' : '';
+    const label = cutPct === 0 ? 'Tanpa pemangkasan' : `Pangkas ${cutPct}%`;
+    const monthsLabel = newMonths === Infinity ? 'Tanpa Batas' : newMonths.toFixed(1) + ' bulan';
+    rows += `<tr class="${rowClass}"><td>${label}</td><td>${formatRupiah(newExpenses)}</td><td>${monthsLabel}</td></tr>`;
+  });
+  document.getElementById('cutTable').innerHTML = rows;
+
+  document.getElementById('note').textContent =
+    'Dana darurat yang dihitung di sini bersifat "saat ini" — kalau kamu masih bekerja, sangat disarankan terus membangun dana ini sampai mencapai standar aman (lihat bagian Logika di bawah).';
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

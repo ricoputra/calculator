@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Sewa vs Beli Rumah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --bg-alt:#1A1A1A; --accent:#F2EE44;
+    --white:#FFFFFF; --muted:#888888; --line:#333333; --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:'Inter', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  a{color:var(--accent);}
+
+  .topnav{border-bottom:1px solid var(--line); padding:18px 0;}
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+
+  .hero{padding:70px 0 60px; border-bottom:2px solid var(--accent);}
+  .tag{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:8px 14px; margin-bottom:28px;}
+  .hero h1{font-size:clamp(32px, 6vw, 56px); color:var(--white);}
+  .hero h1 span{color:var(--accent);}
+  .hero p{margin-top:20px; max-width:640px; color:var(--muted); font-size:18px;}
+  .hero .cta{margin-top:32px; display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:var(--black); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px; padding:14px 28px; border-radius:999px; text-decoration:none; cursor:pointer; border:none;}
+
+  section{padding:60px 0; border-bottom:1px solid var(--line);}
+  .label{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; margin-bottom:20px;}
+  section h2{font-size:clamp(26px, 4vw, 34px); margin-bottom:18px;}
+  section > .wrap > p.lead{color:var(--muted); font-size:17px; max-width:680px; margin-bottom:36px;}
+
+  .grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  @media (max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .card{border:1px solid var(--line); padding:24px;}
+  .card h3{font-size:18px; margin-bottom:8px; color:var(--white);}
+  .card p{color:var(--muted); font-size:15px;}
+
+  .steps{display:flex; flex-direction:column; gap:0;}
+  .step{display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line);}
+  .step:first-child{border-top:none;}
+  .step .n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; color:var(--accent); min-width:40px;}
+  .step h4{font-size:16px; color:var(--white); margin-bottom:6px;}
+  .step p{color:var(--muted); font-size:15px;}
+
+  .calc-box{background:var(--bg-alt); border:1px solid var(--line); padding:36px;}
+  @media (max-width:680px){ .calc-box{padding:22px;} }
+
+  .subhead{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:var(--accent);
+    text-transform:uppercase; letter-spacing:.5px; margin:28px 0 16px;
+  }
+  .subhead:first-child{margin-top:0;}
+
+  .calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:8px;}
+  @media (max-width:680px){ .calc-grid{grid-template-columns:1fr;} }
+  .field label{display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500;}
+  .field label .hint{color:var(--accent); cursor:help; border-bottom:1px dotted var(--accent);}
+  .input-row{position:relative; display:flex; align-items:center; border:1px solid var(--line); background:var(--bg);}
+  .input-row .prefix{padding:0 14px; color:var(--muted); font-size:15px; border-right:1px solid var(--line); height:48px; display:flex; align-items:center;}
+  .input-row input[type=text]{
+    flex:1; background:transparent; border:none; outline:none; color:var(--white);
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; padding:0 14px; height:48px; width:100%;
+  }
+  input[type=range]{width:100%; accent-color:var(--accent);}
+  .slider-value{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-top:6px;}
+
+  .btn-calc{
+    width:100%; margin-top:28px; background:var(--accent); color:var(--black); border:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; padding:16px; cursor:pointer; letter-spacing:.3px;
+  }
+  .btn-calc:hover{filter:brightness(1.05);}
+
+  .results{margin-top:36px; display:none;}
+  .results.show{display:block;}
+
+  .verdict{
+    text-align:center; padding:32px 0 28px; border-top:2px solid var(--accent);
+    border-bottom:2px solid var(--accent); margin-bottom:28px;
+  }
+  .verdict .small{font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:10px;}
+  .verdict .big{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(26px,5vw,42px); color:var(--accent);}
+  .verdict .sub{margin-top:10px; color:var(--white); font-size:15px; max-width:560px; margin-left:auto; margin-right:auto;}
+
+  .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:680px){ .compare-grid{grid-template-columns:1fr;} }
+  .scenario-card{border:1px solid var(--line); padding:22px;}
+  .scenario-card.winner{border-color:var(--accent); border-width:2px;}
+  .scenario-card h4{font-size:17px; margin-bottom:14px; color:var(--white);}
+  .scenario-card .stat-row{display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid var(--line); font-size:13px;}
+  .scenario-card .stat-row:first-of-type{border-top:none;}
+  .scenario-card .stat-row .v{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--white);}
+  .scenario-card .stat-row .v.accent{color:var(--accent);}
+  .scenario-card .net{
+    margin-top:14px; padding-top:14px; border-top:2px solid var(--line);
+    display:flex; justify-content:space-between; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px;
+  }
+  .scenario-card .net .v{color:var(--accent);}
+
+  .breakdown-note{margin-top:24px; font-size:14px; color:var(--muted); font-style:italic; border-left:3px solid var(--accent); padding-left:14px;}
+
+  .formula-box{
+    background:var(--accent); color:var(--black); font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:clamp(13px,2vw,16px); padding:16px 20px; margin:16px 0; display:inline-block;
+  }
+  .logic-block{margin-bottom:36px;}
+  .logic-block h3{font-size:20px; color:var(--white); margin-bottom:10px;}
+  .logic-block p{color:var(--muted); font-size:15px; max-width:720px;}
+  table.assump{width:100%; border-collapse:collapse; margin-top:18px; font-size:14px;}
+  table.assump th{background:var(--accent); color:var(--black); text-align:left; padding:10px 14px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
+  table.assump td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--white);}
+  table.assump tr:nth-child(even) td{background:var(--bg-alt);}
+
+  footer{padding:50px 0 70px; text-align:center;}
+  footer .disclaimer{font-size:13px; color:var(--muted); max-width:620px; margin:0 auto 18px; font-style:italic;}
+  footer .handle{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent); font-size:15px;}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Sewa vs Beli</span>
+      <h1>Perdebatan klasik yang <span>jawabannya angka</span>, bukan opini.</h1>
+      <p>"Sewa itu buang uang" vs "beli itu terikat utang puluhan tahun" — keduanya bisa benar tergantung angkanya. Kalkulator ini simulasikan kekayaan akhir kamu di kedua skenario, bulan per bulan.</p>
+      <a href="#calculator" class="cta">Bandingkan sekarang ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background">
+    <div class="wrap">
+      <span class="label">Kenapa Ini Penting</span>
+      <h2>Bukan soal mana yang "benar" — soal mana yang lebih untung buat angkamu</h2>
+      <p class="lead">
+        Jawaban "sewa vs beli" itu sangat tergantung kondisi: harga rumah dibanding harga sewa di kotamu, suku bunga KPR saat ini, dan seberapa disiplin kamu menginvestasikan selisihnya kalau pilih sewa. Kalkulator ini nggak menjawab "sewa vs beli secara umum" — tapi menjawab untuk situasi spesifikmu.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>🏠 Argumen "Beli"</h3>
+          <p>Cicilan KPR pada akhirnya berhenti (setelah tenor lunas), rumah jadi aset yang nilainya cenderung naik, dan kamu nggak bergantung pada keputusan pemilik untuk terus menyewakan.</p>
+        </div>
+        <div class="card">
+          <h3>🔑 Argumen "Sewa"</h3>
+          <p>Uang DP + biaya akuisisi yang nggak dikeluarkan bisa diinvestasikan, lebih fleksibel buat pindah kota/negara, dan nggak menanggung biaya maintenance & risiko fluktuasi harga properti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>Isi 2 sisi: skenario sewa & skenario beli</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div><h4>Isi data sewa</h4><p>Biaya sewa per bulan saat ini, dan estimasi kenaikan sewa tahunan di area tersebut.</p></div></div>
+        <div class="step"><div class="n">02</div><div><h4>Isi data beli</h4><p>Harga rumah, DP, suku bunga & tenor KPR, biaya akuisisi (notaris/pajak), biaya maintenance tahunan, dan estimasi kenaikan harga properti per tahun.</p></div></div>
+        <div class="step"><div class="n">03</div><div><h4>Isi return investasi alternatif & jangka waktu perbandingan</h4><p>Return yang bisa kamu dapat kalau uang DP + selisih biaya bulanan diinvestasikan, dan berapa tahun horizon perbandingannya.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Kalkulator</span>
+      <h2>Bandingkan kekayaan akhirmu</h2>
+      <p class="lead">Isi data di bawah, lalu klik hitung.</p>
+
+      <div class="calc-box">
+
+        <div class="subhead">🔑 Skenario Sewa</div>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="rentNow">Biaya sewa per bulan saat ini</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="rentNow" inputmode="numeric" value="3000000"></div>
+          </div>
+          <div class="field">
+            <label for="rentInflation">Kenaikan sewa per tahun</label>
+            <input type="range" id="rentInflation" min="0" max="15" step="0.5" value="8">
+            <div class="slider-value"><span>0%</span><span id="rentInflationVal">8%/tahun</span><span>15%</span></div>
+          </div>
+        </div>
+
+        <div class="subhead">🏠 Skenario Beli</div>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="housePrice">Harga rumah</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="housePrice" inputmode="numeric" value="600000000"></div>
+          </div>
+          <div class="field">
+            <label for="dpBeli">DP (uang muka)</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="dpBeli" inputmode="numeric" value="120000000"></div>
+          </div>
+          <div class="field">
+            <label for="kprRateBeli">Suku bunga KPR per tahun</label>
+            <input type="range" id="kprRateBeli" min="3" max="15" step="0.25" value="8">
+            <div class="slider-value"><span>3%</span><span id="kprRateBeliVal">8%/tahun</span><span>15%</span></div>
+          </div>
+          <div class="field">
+            <label for="tenorBeli">Tenor KPR</label>
+            <input type="range" id="tenorBeli" min="5" max="30" step="1" value="15">
+            <div class="slider-value"><span>5 thn</span><span id="tenorBeliVal">15 tahun</span><span>30 thn</span></div>
+          </div>
+          <div class="field">
+            <label for="acquisitionCost">Biaya akuisisi (notaris, pajak, dll) <span class="hint" title="Biasanya 7-10% dari harga rumah di luar DP">(?)</span></label>
+            <input type="range" id="acquisitionCost" min="0" max="15" step="0.5" value="8">
+            <div class="slider-value"><span>0%</span><span id="acquisitionCostVal">8% dari harga rumah</span><span>15%</span></div>
+          </div>
+          <div class="field">
+            <label for="maintenance">Biaya maintenance per tahun</label>
+            <input type="range" id="maintenance" min="0" max="5" step="0.25" value="1">
+            <div class="slider-value"><span>0%</span><span id="maintenanceVal">1%/tahun dari harga rumah</span><span>5%</span></div>
+          </div>
+          <div class="field">
+            <label for="appreciation">Kenaikan nilai properti per tahun</label>
+            <input type="range" id="appreciation" min="0" max="15" step="0.5" value="5">
+            <div class="slider-value"><span>0%</span><span id="appreciationVal">5%/tahun</span><span>15%</span></div>
+          </div>
+        </div>
+
+        <div class="subhead">📊 Asumsi Lain</div>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="altReturn">Return investasi alternatif per tahun</label>
+            <input type="range" id="altReturn" min="0" max="20" step="0.5" value="8">
+            <div class="slider-value"><span>0%</span><span id="altReturnVal">8%/tahun</span><span>20%</span></div>
+          </div>
+          <div class="field">
+            <label for="horizon">Jangka waktu perbandingan</label>
+            <input type="range" id="horizon" min="1" max="30" step="1" value="15">
+            <div class="slider-value"><span>1 thn</span><span id="horizonVal">15 tahun</span><span>30 thn</span></div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="hitungSewaVsBeli()">Bandingkan Sewa vs Beli →</button>
+
+        <div class="results" id="results">
+          <div class="verdict">
+            <div class="small">Hasil Perbandingan</div>
+            <div class="big" id="verdictText">–</div>
+            <div class="sub" id="verdictSub"></div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="scenario-card" id="rentCard">
+              <h4>🔑 Skenario Sewa</h4>
+              <div class="stat-row"><span>Total sewa dibayar</span><span class="v" id="totalRentPaid">–</span></div>
+              <div class="stat-row"><span>Nilai akhir investasi</span><span class="v accent" id="investmentValue">–</span></div>
+              <div class="net"><span>Kekayaan Akhir</span><span class="v" id="netWorthRent">–</span></div>
+            </div>
+            <div class="scenario-card" id="buyCard">
+              <h4>🏠 Skenario Beli</h4>
+              <div class="stat-row"><span>Total cicilan dibayar</span><span class="v" id="totalMortgagePaid">–</span></div>
+              <div class="stat-row"><span>Nilai rumah di akhir periode</span><span class="v" id="homeValueEnd">–</span></div>
+              <div class="stat-row"><span>Sisa pinjaman</span><span class="v" id="remainingLoan">–</span></div>
+              <div class="net"><span>Kekayaan Akhir</span><span class="v" id="netWorthBuy">–</span></div>
+            </div>
+          </div>
+
+          <div class="breakdown-note" id="note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Hitungan</span>
+      <h2>Bagaimana "kekayaan akhir" dihitung untuk tiap skenario</h2>
+
+      <div class="logic-block">
+        <h3>1. Skenario Beli: nilai rumah dikurangi sisa pinjaman</h3>
+        <p>Kekayaan dari membeli rumah adalah ekuitas yang kamu punya di dalamnya — bukan harga rumahnya saja, karena sebagian masih "milik" bank sampai pinjaman lunas.</p>
+        <div class="formula-box">Kekayaan Beli = (Harga Rumah × (1+Apresiasi)ⁿ) − Sisa Pinjaman di Akhir Periode</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>2. Skenario Sewa: uang yang nggak dipakai untuk DP & cicilan, diinvestasikan</h3>
+        <p>Kalkulator mensimulasikan bulan per bulan: modal yang setara DP+biaya akuisisi diinvestasikan sejak awal, lalu setiap bulan dibandingkan "biaya memiliki rumah" (cicilan KPR + maintenance) vs biaya sewa bulan itu — kalau memiliki rumah lebih mahal bulan itu (umumnya iya, terutama di awal), selisihnya turut diinvestasikan.</p>
+        <div class="formula-box">Saldo Investasi = Saldo Bulan Lalu × (1 + Return/12) + max(Biaya Beli Bulan Ini − Sewa Bulan Ini, 0)</div>
+        <p>Sewa naik setiap tahun mengikuti asumsi inflasi sewa, sehingga selisih ini mengecil (atau bisa berbalik) seiring waktu — itu kenapa simulasinya dilakukan bulan per bulan, bukan dihitung sekali untuk seluruh periode.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>3. Kenapa hasilnya bisa sangat berbeda antar kota/situasi?</h3>
+        <p>Rasio harga rumah terhadap harga sewa tahunan (price-to-rent ratio) sangat menentukan siapa yang menang. Di area dengan harga rumah yang jauh lebih mahal dibanding sewa-nya, "sewa & investasikan sisanya" cenderung menang. Di area dengan harga rumah relatif murah dibanding sewa, "beli" cenderung lebih unggul.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>4. Asumsi & keterbatasan</h3>
+        <table class="assump">
+          <tr><th>Asumsi</th><th>Penjelasan</th></tr>
+          <tr><td>Maintenance dihitung dari harga awal</td><td>Bukan dari nilai rumah yang sudah terapresiasi, untuk menyederhanakan simulasi</td></tr>
+          <tr><td>Biaya akuisisi hanya di skenario Beli</td><td>Sewa diasumsikan tidak punya biaya setara (padahal ada deposit/agency fee, biasanya jauh lebih kecil)</td></tr>
+          <tr><td>Belum memperhitungkan pajak</td><td>PPh final transaksi properti, pajak keuntungan investasi, dan PBB tahunan belum dimasukkan ke simulasi</td></tr>
+          <tr><td>Suku bunga KPR & return investasi konstan</td><td>Di dunia nyata keduanya fluktuatif sepanjang periode yang panjang</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Kalkulator ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan profesional. Hasil sangat sensitif terhadap asumsi yang diisi — coba beberapa skenario berbeda untuk melihat rentang kemungkinan. Selalu lakukan riset sendiri atau konsultasi dengan perencana keuangan berlisensi sebelum mengambil keputusan besar.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  const sign = num < 0 ? '-' : '';
+  return sign + 'Rp' + Math.round(Math.abs(num)).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+['rentNow','housePrice','dpBeli'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => formatInput(e.target));
+});
+window.addEventListener('DOMContentLoaded', () => {
+  ['rentNow','housePrice','dpBeli'].forEach(id => formatInput(document.getElementById(id)));
+});
+
+const sliderIds = ['rentInflation','kprRateBeli','tenorBeli','acquisitionCost','maintenance','appreciation','altReturn','horizon'];
+function updateSliderLabels(){
+  document.getElementById('rentInflationVal').textContent = document.getElementById('rentInflation').value + '%/tahun';
+  document.getElementById('kprRateBeliVal').textContent = document.getElementById('kprRateBeli').value + '%/tahun';
+  document.getElementById('tenorBeliVal').textContent = document.getElementById('tenorBeli').value + ' tahun';
+  document.getElementById('acquisitionCostVal').textContent = document.getElementById('acquisitionCost').value + '% dari harga rumah';
+  document.getElementById('maintenanceVal').textContent = document.getElementById('maintenance').value + '%/tahun dari harga rumah';
+  document.getElementById('appreciationVal').textContent = document.getElementById('appreciation').value + '%/tahun';
+  document.getElementById('altReturnVal').textContent = document.getElementById('altReturn').value + '%/tahun';
+  document.getElementById('horizonVal').textContent = document.getElementById('horizon').value + ' tahun';
+}
+sliderIds.forEach(id => document.getElementById(id).addEventListener('input', updateSliderLabels));
+updateSliderLabels();
+
+function mortgagePayment(loan, annualRatePct, years){
+  const i = (annualRatePct/100)/12;
+  const n = years*12;
+  if(loan <= 0) return 0;
+  if(i === 0) return loan/n;
+  return loan * i / (1 - Math.pow(1+i, -n));
+}
+
+function hitungSewaVsBeli(){
+  const rentNow = parseRupiah(document.getElementById('rentNow').value);
+  const rentInflation = parseFloat(document.getElementById('rentInflation').value)/100;
+  const housePrice = parseRupiah(document.getElementById('housePrice').value);
+  const dp = parseRupiah(document.getElementById('dpBeli').value);
+  const kprRate = parseFloat(document.getElementById('kprRateBeli').value);
+  const tenor = parseFloat(document.getElementById('tenorBeli').value);
+  const acquisitionPct = parseFloat(document.getElementById('acquisitionCost').value)/100;
+  const maintenancePct = parseFloat(document.getElementById('maintenance').value)/100;
+  const appreciation = parseFloat(document.getElementById('appreciation').value)/100;
+  const altReturn = parseFloat(document.getElementById('altReturn').value)/100;
+  const horizon = parseFloat(document.getElementById('horizon').value);
+
+  const loan = Math.max(housePrice - dp, 0);
+  const pmtKpr = mortgagePayment(loan, kprRate, tenor);
+  const acquisitionCost = housePrice * acquisitionPct;
+  const initialCapital = dp + acquisitionCost; // what renter would have free to invest instead
+
+  const monthlyAltReturn = altReturn/12;
+  const monthlyMortgageRate = (kprRate/100)/12;
+  const monthlyMaintenance = (housePrice * maintenancePct) / 12;
+
+  let loanBalance = loan;
+  let investBalance = initialCapital;
+  let totalRentPaid = 0;
+  let totalMortgagePaid = 0;
+  const totalMonths = horizon * 12;
+  const tenorMonths = tenor * 12;
+
+  for(let m = 1; m <= totalMonths; m++){
+    const yearIndex = Math.floor((m-1)/12); // 0-based year for rent escalation
+    const rentThisMonth = rentNow * Math.pow(1 + rentInflation, yearIndex);
+    totalRentPaid += rentThisMonth;
+
+    const mortgageActive = m <= tenorMonths && loanBalance > 0.5;
+    const kprThisMonth = mortgageActive ? pmtKpr : 0;
+    if(mortgageActive){
+      const interestPortion = loanBalance * monthlyMortgageRate;
+      const principalPortion = Math.min(pmtKpr - interestPortion, loanBalance);
+      loanBalance -= principalPortion;
+      totalMortgagePaid += pmtKpr;
+    }
+
+    const owningCostThisMonth = kprThisMonth + monthlyMaintenance;
+    const diff = Math.max(owningCostThisMonth - rentThisMonth, 0);
+
+    investBalance = investBalance * (1 + monthlyAltReturn) + diff;
+  }
+
+  loanBalance = Math.max(loanBalance, 0);
+  const homeValueEnd = housePrice * Math.pow(1 + appreciation, horizon);
+  const netWorthBuy = homeValueEnd - loanBalance;
+  const netWorthRent = investBalance;
+
+  // Render
+  document.getElementById('totalRentPaid').textContent = formatRupiah(totalRentPaid);
+  document.getElementById('investmentValue').textContent = formatRupiah(investBalance);
+  document.getElementById('netWorthRent').textContent = formatRupiah(netWorthRent);
+
+  document.getElementById('totalMortgagePaid').textContent = formatRupiah(totalMortgagePaid);
+  document.getElementById('homeValueEnd').textContent = formatRupiah(homeValueEnd);
+  document.getElementById('remainingLoan').textContent = formatRupiah(loanBalance);
+  document.getElementById('netWorthBuy').textContent = formatRupiah(netWorthBuy);
+
+  document.getElementById('rentCard').classList.remove('winner');
+  document.getElementById('buyCard').classList.remove('winner');
+
+  const diffNetWorth = Math.abs(netWorthBuy - netWorthRent);
+  let verdictText, verdictSub, noteText;
+
+  if(diffNetWorth < housePrice * 0.01){
+    verdictText = 'Hampir Seimbang';
+    verdictSub = `Selisih kekayaan akhir kedua skenario cukup kecil (${formatRupiah(diffNetWorth)}) — keputusan bisa lebih didasarkan pada faktor non-finansial (stabilitas, fleksibilitas, dll).`;
+  } else if(netWorthBuy > netWorthRent){
+    document.getElementById('buyCard').classList.add('winner');
+    verdictText = 'Beli Lebih Unggul';
+    verdictSub = `Dalam ${horizon} tahun, skenario Beli menghasilkan kekayaan akhir ${formatRupiah(diffNetWorth)} lebih besar dibanding Sewa & Investasi.`;
+  } else {
+    document.getElementById('rentCard').classList.add('winner');
+    verdictText = 'Sewa & Investasi Lebih Unggul';
+    verdictSub = `Dalam ${horizon} tahun, skenario Sewa & Investasi menghasilkan kekayaan akhir ${formatRupiah(diffNetWorth)} lebih besar dibanding Beli.`;
+  }
+
+  noteText = `Asumsi: kenaikan nilai rumah ${(appreciation*100).toFixed(1)}%/tahun, kenaikan sewa ${(rentInflation*100).toFixed(1)}%/tahun, return investasi alternatif ${(altReturn*100).toFixed(1)}%/tahun. Coba ubah salah satu angka ini untuk melihat seberapa sensitif hasilnya.`;
+
+  document.getElementById('verdictText').textContent = verdictText;
+  document.getElementById('verdictSub').textContent = verdictSub;
+  document.getElementById('note').textContent = noteText;
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

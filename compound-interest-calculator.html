@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Compound Interest — Hitung Pertumbuhan Investasimu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F;
+    --bg-alt:#1A1A1A;
+    --accent:#F2EE44;
+    --white:#FFFFFF;
+    --muted:#888888;
+    --line:#333333;
+    --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  a{color:var(--accent);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:90px 0 70px;
+    border-bottom:2px solid var(--accent);
+  }
+  .tag{
+    display:inline-block;
+    background:var(--accent);
+    color:var(--black);
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:8px 14px;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(36px, 6.5vw, 64px);
+    color:var(--white);
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero p{
+    margin-top:20px;
+    max-width:640px;
+    color:var(--muted);
+    font-size:18px;
+  }
+  .hero .cta{
+    margin-top:36px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--accent);
+    color:var(--black);
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    padding:14px 28px;
+    border-radius:999px;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .label{
+    display:inline-block;
+    background:var(--accent);
+    color:var(--black);
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:6px 12px;
+    margin-bottom:20px;
+  }
+  section h2{
+    font-size:clamp(26px, 4vw, 36px);
+    margin-bottom:18px;
+  }
+  section > .wrap > p.lead{
+    color:var(--muted);
+    font-size:17px;
+    max-width:680px;
+    margin-bottom:40px;
+  }
+
+  /* ---------- USE CASE GRID ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+  @media (max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .card{
+    border:1px solid var(--line);
+    padding:24px;
+    position:relative;
+  }
+  .card .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:34px;
+    color:var(--accent);
+    opacity:.35;
+    position:absolute;
+    top:14px;
+    right:18px;
+  }
+  .card h3{
+    font-size:19px;
+    margin-bottom:8px;
+    color:var(--white);
+  }
+  .card p{
+    color:var(--muted);
+    font-size:15px;
+  }
+  .card .stat{
+    margin-top:14px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    color:var(--accent);
+  }
+
+  /* ---------- TABS ---------- */
+  .tabs{
+    display:flex;
+    gap:0;
+    border:1px solid var(--line);
+    margin-bottom:0;
+  }
+  .tab-btn{
+    flex:1;
+    background:var(--bg);
+    color:var(--muted);
+    border:none;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    padding:18px 16px;
+    cursor:pointer;
+    transition:.2s;
+    border-right:1px solid var(--line);
+  }
+  .tab-btn:last-child{border-right:none;}
+  .tab-btn.active{
+    background:var(--accent);
+    color:var(--black);
+  }
+  @media (max-width:560px){
+    .tab-btn{font-size:13px; padding:14px 8px;}
+  }
+
+  /* ---------- CALCULATOR ---------- */
+  .calc-box{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-top:none;
+    padding:36px;
+  }
+  @media (max-width:680px){ .calc-box{padding:22px;} }
+  .calc-panel{ display:none; }
+  .calc-panel.active{ display:block; }
+  .calc-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    margin-bottom:8px;
+  }
+  @media (max-width:680px){ .calc-grid{grid-template-columns:1fr;} }
+  .field label{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:8px;
+    font-weight:500;
+  }
+  .field label .hint{
+    color:var(--accent);
+    cursor:help;
+    border-bottom:1px dotted var(--accent);
+  }
+  .input-row{
+    position:relative;
+    display:flex;
+    align-items:center;
+    border:1px solid var(--line);
+    background:var(--bg);
+  }
+  .input-row .prefix{
+    padding:0 14px;
+    color:var(--muted);
+    font-size:15px;
+    border-right:1px solid var(--line);
+    height:48px;
+    display:flex;
+    align-items:center;
+  }
+  .input-row input[type=text]{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:var(--white);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:17px;
+    padding:0 14px;
+    height:48px;
+    width:100%;
+  }
+  input[type=range]{
+    width:100%;
+    accent-color:var(--accent);
+  }
+  .slider-value{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:6px;
+  }
+
+  .btn-calc{
+    width:100%;
+    margin-top:28px;
+    background:var(--accent);
+    color:var(--black);
+    border:none;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:17px;
+    padding:16px;
+    cursor:pointer;
+    letter-spacing:.3px;
+  }
+  .btn-calc:hover{ filter:brightness(1.05); }
+
+  /* ---------- RESULTS ---------- */
+  .results{
+    margin-top:36px;
+    display:none;
+  }
+  .results.show{display:block;}
+  .result-hero{
+    text-align:center;
+    padding:32px 0 28px;
+    border-top:2px solid var(--accent);
+    border-bottom:2px solid var(--accent);
+    margin-bottom:28px;
+  }
+  .result-hero .small{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .result-hero .big{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,5.5vw,48px);
+    color:var(--accent);
+  }
+  .result-hero .sub{
+    margin-top:8px;
+    color:var(--white);
+    font-size:15px;
+  }
+  .result-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+  }
+  @media (max-width:680px){ .result-grid{grid-template-columns:1fr;} }
+  .result-card{
+    border:1px solid var(--line);
+    padding:18px;
+  }
+  .result-card .l{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .result-card .v{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:21px;
+    color:var(--white);
+  }
+  .result-card .v.accent{ color:var(--accent); }
+
+  .bar-wrap{
+    margin-top:28px;
+  }
+  .bar-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .bar-track{
+    display:flex;
+    height:28px;
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .bar-seg-contrib{ background:var(--white); }
+  .bar-seg-growth{ background:var(--accent); }
+  .bar-legend{
+    display:flex;
+    gap:24px;
+    margin-top:10px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .bar-legend span.dot{
+    display:inline-block;
+    width:10px;
+    height:10px;
+    margin-right:6px;
+    vertical-align:middle;
+  }
+
+  .yearly-table{
+    margin-top:28px;
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+  }
+  .yearly-table th{
+    background:var(--accent);
+    color:var(--black);
+    text-align:left;
+    padding:10px 14px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+  }
+  .yearly-table td{
+    padding:10px 14px;
+    border-bottom:1px solid var(--line);
+    color:var(--white);
+  }
+  .yearly-table tr:nth-child(even) td{
+    background:var(--bg);
+  }
+
+  .breakdown-note{
+    margin-top:24px;
+    font-size:14px;
+    color:var(--muted);
+    font-style:italic;
+    border-left:3px solid var(--accent);
+    padding-left:14px;
+  }
+
+  /* ---------- FORMULA / LOGIC ---------- */
+  .formula-box{
+    background:var(--accent);
+    color:var(--black);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(14px,2.2vw,18px);
+    padding:18px 22px;
+    margin:18px 0;
+    display:inline-block;
+  }
+  .logic-block{
+    margin-bottom:36px;
+  }
+  .logic-block h3{
+    font-size:20px;
+    color:var(--white);
+    margin-bottom:10px;
+  }
+  .logic-block p{
+    color:var(--muted);
+    font-size:15px;
+    max-width:720px;
+  }
+  table.assump{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:18px;
+    font-size:14px;
+  }
+  table.assump th{
+    background:var(--accent);
+    color:var(--black);
+    text-align:left;
+    padding:10px 14px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+  }
+  table.assump td{
+    padding:10px 14px;
+    border-bottom:1px solid var(--line);
+    color:var(--white);
+  }
+  table.assump tr:nth-child(even) td{
+    background:var(--bg-alt);
+  }
+  .steps{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .step{
+    display:flex;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .step:first-child{border-top:none;}
+  .step .n{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:26px;
+    color:var(--accent);
+    min-width:44px;
+  }
+  .step h4{
+    font-size:17px;
+    color:var(--white);
+    margin-bottom:6px;
+  }
+  .step p{
+    color:var(--muted);
+    font-size:15px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:50px 0 70px;
+    text-align:center;
+  }
+  footer .disclaimer{
+    font-size:13px;
+    color:var(--muted);
+    max-width:620px;
+    margin:0 auto 18px;
+    font-style:italic;
+  }
+  footer .handle{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    color:var(--accent);
+    font-size:15px;
+  }
+  .topnav{ border-bottom:1px solid var(--line); padding:18px 0; }
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Compound Interest</span>
+      <h1>Uangmu bisa kerja <span>tanpa kamu</span> — kalau kamu ngerti cara hitungnya.</h1>
+      <p>Kalkulator ini bantu kamu menjawab dua pertanyaan paling sering muncul soal investasi: "kalau aku invest segini, jadi berapa nanti?" dan "supaya target tercapai, aku harus invest berapa per bulan?"</p>
+      <a href="#calculator" class="cta">Mulai hitung sekarang ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ APA ITU & KEGUNAAN ============ -->
+  <section id="apa-itu">
+    <div class="wrap">
+      <span class="label">Apa & Kenapa</span>
+      <h2>Compound interest: bunga di atas bunga</h2>
+      <p class="lead">
+        Compound interest (bunga berbunga) terjadi ketika hasil investasimu sendiri ikut menghasilkan keuntungan tambahan — bukan cuma modal awalmu yang tumbuh. Efeknya kecil di tahun-tahun awal, tapi makin terasa drastis semakin lama jangka waktunya. Itu kenapa "mulai cepat" jauh lebih penting daripada "mulai besar".
+      </p>
+
+      <h2 style="margin-top:8px; font-size:22px;">Kegunaan kalkulator ini</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Proyeksi dana masa depan</h3>
+          <p>Lihat berapa nilai investasimu nanti kalau kamu konsisten invest sekian per bulan selama beberapa tahun.</p>
+          <div class="stat">Use case: dana pensiun, FIRE, kebebasan finansial</div>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Target-based planning</h3>
+          <p>Punya target dana spesifik (misal DP rumah Rp200 juta dalam 5 tahun)? Kalkulator ini bilang berapa investasi bulanan yang kamu butuhkan.</p>
+          <div class="stat">Use case: DP rumah, dana pendidikan anak, dana nikah</div>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Bandingkan skenario investasi</h3>
+          <p>Coba ubah return rate (misal reksa dana 10% vs deposito 4%) untuk lihat seberapa besar bedanya dalam jangka panjang.</p>
+          <div class="stat">Use case: reksa dana indeks vs deposito vs obligasi</div>
+        </div>
+        <div class="card">
+          <div class="num">04</div>
+          <h3>Motivasi mulai dari sekarang</h3>
+          <p>Lihat sendiri seberapa besar "harga" dari menunda investasi — selisih mulai tahun ini vs 5 tahun lagi biasanya jauh lebih besar dari yang dikira.</p>
+          <div class="stat">Use case: edukasi & kesadaran finansial</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>Pilih mode sesuai pertanyaanmu</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="n">A</div>
+          <div>
+            <h4>"Kalau aku invest segini, jadi berapa nanti?"</h4>
+            <p>Pakai tab <strong>Hitung Nilai Masa Depan</strong>. Isi saldo awal, return rate, investasi bulanan, dan jumlah tahun — kalkulator akan tunjukkan nilai akhir investasimu.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">B</div>
+          <div>
+            <h4>"Aku harus invest berapa per bulan untuk capai target?"</h4>
+            <p>Pakai tab <strong>Hitung Investasi Bulanan</strong>. Isi target nilai investasi, jumlah tahun, saldo awal, dan return rate — kalkulator akan balik menghitung berapa nominal bulanan yang kamu butuhkan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Kalkulator</span>
+      <h2>Hitung pertumbuhan investasimu</h2>
+      <p class="lead">Pilih mode di bawah, isi angkanya, klik hitung.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBtnA" onclick="switchTab('A')">Hitung Nilai Masa Depan</button>
+        <button class="tab-btn" id="tabBtnB" onclick="switchTab('B')">Hitung Investasi Bulanan</button>
+      </div>
+
+      <div class="calc-box">
+
+        <!-- ===== MODE A: FUTURE VALUE ===== -->
+        <div class="calc-panel active" id="panelA">
+          <div class="calc-grid">
+            <div class="field">
+              <label for="a_initial">Saldo awal</label>
+              <div class="input-row">
+                <span class="prefix">Rp</span>
+                <input type="text" id="a_initial" inputmode="numeric" value="10000000">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="a_monthly">Investasi rutin per bulan</label>
+              <div class="input-row">
+                <span class="prefix">Rp</span>
+                <input type="text" id="a_monthly" inputmode="numeric" value="2000000">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="a_rate">Return rate per tahun <span class="hint" title="Return historis reksa dana indeks Indonesia rata-rata 10–14%/tahun">(?)</span></label>
+              <input type="range" id="a_rate" min="0" max="25" step="0.5" value="10">
+              <div class="slider-value"><span>0%</span><span id="a_rateVal">10%/tahun</span><span>25%</span></div>
+            </div>
+
+            <div class="field">
+              <label for="a_years">Jumlah tahun investasi</label>
+              <input type="range" id="a_years" min="1" max="40" step="1" value="10">
+              <div class="slider-value"><span>1 thn</span><span id="a_yearsVal">10 tahun</span><span>40 thn</span></div>
+            </div>
+          </div>
+
+          <button class="btn-calc" onclick="hitungFutureValue()">Hitung Nilai Masa Depan →</button>
+
+          <div class="results" id="resultsA">
+            <div class="result-hero">
+              <div class="small">Estimasi nilai investasi akhir</div>
+              <div class="big" id="a_finalValue">Rp0</div>
+              <div class="sub" id="a_sub"></div>
+            </div>
+
+            <div class="result-grid">
+              <div class="result-card">
+                <div class="l">Total setoran (modal + rutin)</div>
+                <div class="v" id="a_totalContrib">–</div>
+              </div>
+              <div class="result-card">
+                <div class="l">Hasil compounding</div>
+                <div class="v accent" id="a_totalGrowth">–</div>
+              </div>
+              <div class="result-card">
+                <div class="l">% dari hasil akhir = compounding</div>
+                <div class="v accent" id="a_growthPct">–</div>
+              </div>
+            </div>
+
+            <div class="bar-wrap">
+              <div class="bar-label"><span>Komposisi nilai akhir</span><span>Setoran vs Hasil Investasi</span></div>
+              <div class="bar-track">
+                <div class="bar-seg-contrib" id="a_barContrib" style="width:50%"></div>
+                <div class="bar-seg-growth" id="a_barGrowth" style="width:50%"></div>
+              </div>
+              <div class="bar-legend">
+                <span><span class="dot" style="background:var(--white)"></span>Total Setoran</span>
+                <span><span class="dot" style="background:var(--accent)"></span>Hasil Compounding</span>
+              </div>
+            </div>
+
+            <table class="yearly-table" id="a_yearlyTable"></table>
+
+            <div class="breakdown-note" id="a_note"></div>
+          </div>
+        </div>
+
+        <!-- ===== MODE B: REQUIRED MONTHLY ===== -->
+        <div class="calc-panel" id="panelB">
+          <div class="calc-grid">
+            <div class="field">
+              <label for="b_target">Target nilai investasi</label>
+              <div class="input-row">
+                <span class="prefix">Rp</span>
+                <input type="text" id="b_target" inputmode="numeric" value="200000000">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="b_initial">Saldo awal</label>
+              <div class="input-row">
+                <span class="prefix">Rp</span>
+                <input type="text" id="b_initial" inputmode="numeric" value="10000000">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="b_rate">Return rate per tahun <span class="hint" title="Return historis reksa dana indeks Indonesia rata-rata 10–14%/tahun">(?)</span></label>
+              <input type="range" id="b_rate" min="0" max="25" step="0.5" value="10">
+              <div class="slider-value"><span>0%</span><span id="b_rateVal">10%/tahun</span><span>25%</span></div>
+            </div>
+
+            <div class="field">
+              <label for="b_years">Jumlah tahun</label>
+              <input type="range" id="b_years" min="1" max="40" step="1" value="5">
+              <div class="slider-value"><span>1 thn</span><span id="b_yearsVal">5 tahun</span><span>40 thn</span></div>
+            </div>
+          </div>
+
+          <button class="btn-calc" onclick="hitungRequiredMonthly()">Hitung Investasi Bulanan →</button>
+
+          <div class="results" id="resultsB">
+            <div class="result-hero">
+              <div class="small">Investasi bulanan yang dibutuhkan</div>
+              <div class="big" id="b_monthlyNeeded">Rp0</div>
+              <div class="sub" id="b_sub"></div>
+            </div>
+
+            <div class="result-grid">
+              <div class="result-card">
+                <div class="l">Total setoran (modal + rutin)</div>
+                <div class="v" id="b_totalContrib">–</div>
+              </div>
+              <div class="result-card">
+                <div class="l">Hasil compounding</div>
+                <div class="v accent" id="b_totalGrowth">–</div>
+              </div>
+              <div class="result-card">
+                <div class="l">% dari target = compounding</div>
+                <div class="v accent" id="b_growthPct">–</div>
+              </div>
+            </div>
+
+            <div class="bar-wrap">
+              <div class="bar-label"><span>Komposisi target</span><span>Setoran vs Hasil Investasi</span></div>
+              <div class="bar-track">
+                <div class="bar-seg-contrib" id="b_barContrib" style="width:50%"></div>
+                <div class="bar-seg-growth" id="b_barGrowth" style="width:50%"></div>
+              </div>
+              <div class="bar-legend">
+                <span><span class="dot" style="background:var(--white)"></span>Total Setoran</span>
+                <span><span class="dot" style="background:var(--accent)"></span>Hasil Compounding</span>
+              </div>
+            </div>
+
+            <div class="breakdown-note" id="b_note"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA / RUMUS ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Hitungan</span>
+      <h2>Ini rumus yang dipakai kalkulator ini</h2>
+
+      <div class="logic-block">
+        <h3>1. Rumus dasar: nilai investasi dengan setoran rutin</h3>
+        <p>Kalkulator ini menggabungkan dua hal: pertumbuhan dari saldo awal yang terus "berbunga", dan pertumbuhan dari setoran rutin bulanan yang juga ikut berbunga sejak disetor. Ini disebut <em>future value of an annuity</em>.</p>
+        <div class="formula-box">FV = P × (1+i)ⁿ + PMT × (((1+i)ⁿ − 1) ÷ i)</div>
+        <p>Keterangan: <strong>P</strong> = saldo awal, <strong>PMT</strong> = investasi rutin per bulan, <strong>i</strong> = return rate bulanan (return tahunan ÷ 12), <strong>n</strong> = jumlah bulan (tahun × 12).</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>2. Cara hitung "Investasi Bulanan yang Dibutuhkan" (Mode B)</h3>
+        <p>Rumus di atas tinggal dibalik secara aljabar untuk mencari PMT, kalau FV (target), P, i, dan n sudah diketahui.</p>
+        <div class="formula-box">PMT = (FV − P × (1+i)ⁿ) ÷ (((1+i)ⁿ − 1) ÷ i)</div>
+        <p>Kalau hasil <strong>P × (1+i)ⁿ</strong> saja sudah lebih besar dari target FV, artinya kamu nggak perlu nambah setoran rutin sama sekali — saldo awalmu saja akan tumbuh melewati target sebelum waktunya.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>3. Kenapa simulasi bulanan, bukan tahunan?</h3>
+        <p>Kalkulator ini menghitung compounding setiap bulan (return tahunan dibagi 12), bukan sekali per tahun. Ini lebih dekat ke kondisi nyata, karena kontribusi rutin biasanya bulanan dan banyak instrumen investasi (reksa dana, dll) menghitung Net Asset Value harian/bulanan, bukan cuma di akhir tahun.</p>
+        <div class="formula-box">Saldo(bulan ke-n) = Saldo(n−1) × (1 + return/12) + Investasi Bulanan</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>4. Contoh kasus terapan</h3>
+        <p>Saldo awal Rp10 juta, investasi rutin Rp2 juta/bulan, return 10%/tahun, selama 10 tahun:</p>
+        <div class="formula-box">Hasil akhir ≈ Rp436,8 juta</div>
+        <p>Dari total itu, setoranmu sendiri cuma Rp250 juta (Rp10 juta + Rp2 juta × 120 bulan) — sisanya, sekitar Rp186,8 juta, adalah hasil compounding murni. Coba masukkan angka ini ke kalkulator di atas untuk lihat breakdown lengkapnya.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>5. Asumsi & keterbatasan</h3>
+        <table class="assump">
+          <tr><th>Asumsi</th><th>Penjelasan</th></tr>
+          <tr><td>Return konstan</td><td>Kalkulator mengasumsikan return tahunan tetap sama setiap tahun — di dunia nyata, return tahun ke tahun fluktuatif (naik-turun mengikuti pasar)</td></tr>
+          <tr><td>Compounding bulanan</td><td>Return tahunan dibagi rata 12 — instrumen riil bisa punya cara hitung return yang sedikit berbeda</td></tr>
+          <tr><td>Setoran di akhir bulan</td><td>Investasi rutin dianggap masuk di akhir tiap bulan, konsisten sepanjang periode</td></tr>
+          <tr><td>Belum dipotong pajak/biaya</td><td>Hasil belum memperhitungkan pajak capital gain, biaya platform, atau biaya manajemen investasi</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Kalkulator ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan profesional. Hasil sebenarnya bisa berbeda tergantung kondisi pasar, pajak, dan keputusan investasi masing-masing. Selalu lakukan riset sendiri atau konsultasi dengan perencana keuangan berlisensi sebelum mengambil keputusan besar.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  // Strip every non-digit character so "." thousands separators never get
+  // misread by parseFloat as decimal points.
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  const sign = num < 0 ? '-' : '';
+  return sign + 'Rp' + Math.round(Math.abs(num)).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+
+['a_initial','a_monthly','b_target','b_initial'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => formatInput(e.target));
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  ['a_initial','a_monthly','b_target','b_initial'].forEach(id => formatInput(document.getElementById(id)));
+});
+
+// ---- sliders ----
+const sliders = ['a_rate','a_years','b_rate','b_years'];
+function updateSliderLabels(){
+  document.getElementById('a_rateVal').textContent = document.getElementById('a_rate').value + '%/tahun';
+  document.getElementById('a_yearsVal').textContent = document.getElementById('a_years').value + ' tahun';
+  document.getElementById('b_rateVal').textContent = document.getElementById('b_rate').value + '%/tahun';
+  document.getElementById('b_yearsVal').textContent = document.getElementById('b_years').value + ' tahun';
+}
+sliders.forEach(id => document.getElementById(id).addEventListener('input', updateSliderLabels));
+updateSliderLabels();
+
+// ---- tabs ----
+function switchTab(which){
+  document.getElementById('panelA').classList.toggle('active', which==='A');
+  document.getElementById('panelB').classList.toggle('active', which==='B');
+  document.getElementById('tabBtnA').classList.toggle('active', which==='A');
+  document.getElementById('tabBtnB').classList.toggle('active', which==='B');
+}
+
+// ---- core FV math ----
+function futureValue(P, PMT, annualRatePct, years){
+  const i = (annualRatePct/100) / 12;
+  const n = Math.round(years * 12);
+  let fv;
+  if(i === 0){
+    fv = P + PMT * n;
+  } else {
+    fv = P * Math.pow(1+i, n) + PMT * ((Math.pow(1+i, n) - 1) / i);
+  }
+  return {fv, n, i};
+}
+
+function requiredPMT(P, targetFV, annualRatePct, years){
+  const i = (annualRatePct/100) / 12;
+  const n = Math.round(years * 12);
+  const growthOfP = P * Math.pow(1+i, n);
+  let pmt;
+  if(i === 0){
+    pmt = (targetFV - P) / n;
+  } else {
+    pmt = (targetFV - growthOfP) / ((Math.pow(1+i, n) - 1) / i);
+  }
+  return {pmt, n, i, growthOfP};
+}
+
+// ---- MODE A ----
+function hitungFutureValue(){
+  const P = parseRupiah(document.getElementById('a_initial').value);
+  const PMT = parseRupiah(document.getElementById('a_monthly').value);
+  const rate = parseFloat(document.getElementById('a_rate').value);
+  const years = parseFloat(document.getElementById('a_years').value);
+
+  const {fv, n} = futureValue(P, PMT, rate, years);
+  const totalContrib = P + PMT * n;
+  const totalGrowth = Math.max(fv - totalContrib, 0);
+  const growthPct = fv > 0 ? (totalGrowth / fv) * 100 : 0;
+  const contribPct = 100 - growthPct;
+
+  document.getElementById('a_finalValue').textContent = formatRupiah(fv);
+  document.getElementById('a_sub').textContent =
+    `Dari saldo awal ${formatRupiah(P)} + ${formatRupiah(PMT)}/bln selama ${years} tahun @ ${rate}%/tahun`;
+  document.getElementById('a_totalContrib').textContent = formatRupiah(totalContrib);
+  document.getElementById('a_totalGrowth').textContent = formatRupiah(totalGrowth);
+  document.getElementById('a_growthPct').textContent = growthPct.toFixed(1) + '%';
+
+  document.getElementById('a_barContrib').style.width = contribPct.toFixed(1) + '%';
+  document.getElementById('a_barGrowth').style.width = growthPct.toFixed(1) + '%';
+
+  // yearly table (every year, or every 5 years if long horizon)
+  const step = years > 15 ? 5 : 1;
+  let rows = '<tr><th>Tahun</th><th>Saldo</th><th>Total Setoran</th><th>Hasil Compounding</th></tr>';
+  for(let y = step; y <= years; y += step){
+    const r = futureValue(P, PMT, rate, y);
+    const tc = P + PMT * r.n;
+    const tg = Math.max(r.fv - tc, 0);
+    rows += `<tr><td>Thn ${y}</td><td>${formatRupiah(r.fv)}</td><td>${formatRupiah(tc)}</td><td>${formatRupiah(tg)}</td></tr>`;
+  }
+  if(years % step !== 0){
+    const r = futureValue(P, PMT, rate, years);
+    const tc = P + PMT * r.n;
+    const tg = Math.max(r.fv - tc, 0);
+    rows += `<tr><td>Thn ${years}</td><td>${formatRupiah(r.fv)}</td><td>${formatRupiah(tc)}</td><td>${formatRupiah(tg)}</td></tr>`;
+  }
+  document.getElementById('a_yearlyTable').innerHTML = rows;
+
+  document.getElementById('a_note').textContent =
+    `Compounding menyumbang ${growthPct.toFixed(1)}% dari nilai akhir — makin panjang waktunya, makin besar porsi ini dibanding setoranmu sendiri.`;
+
+  document.getElementById('resultsA').classList.add('show');
+  document.getElementById('resultsA').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ---- MODE B ----
+function hitungRequiredMonthly(){
+  const targetFV = parseRupiah(document.getElementById('b_target').value);
+  const P = parseRupiah(document.getElementById('b_initial').value);
+  const rate = parseFloat(document.getElementById('b_rate').value);
+  const years = parseFloat(document.getElementById('b_years').value);
+
+  const {pmt, n, growthOfP} = requiredPMT(P, targetFV, rate, years);
+
+  if(pmt <= 0){
+    document.getElementById('b_monthlyNeeded').textContent = 'Rp0';
+    document.getElementById('b_sub').textContent =
+      `Saldo awalmu saja akan tumbuh jadi ${formatRupiah(growthOfP)} dalam ${years} tahun — sudah melewati targetmu, nggak perlu setoran rutin tambahan.`;
+    document.getElementById('b_totalContrib').textContent = formatRupiah(P);
+    document.getElementById('b_totalGrowth').textContent = formatRupiah(growthOfP - P);
+    document.getElementById('b_growthPct').textContent = growthOfP > 0 ? (((growthOfP-P)/growthOfP)*100).toFixed(1) + '%' : '0%';
+    document.getElementById('b_barContrib').style.width = '100%';
+    document.getElementById('b_barGrowth').style.width = '0%';
+    document.getElementById('b_note').textContent = 'Target sudah tercapai hanya dari pertumbuhan saldo awal.';
+  } else {
+    const totalContrib = P + pmt * n;
+    const totalGrowth = Math.max(targetFV - totalContrib, 0);
+    const growthPct = targetFV > 0 ? (totalGrowth / targetFV) * 100 : 0;
+    const contribPct = 100 - growthPct;
+
+    document.getElementById('b_monthlyNeeded').textContent = formatRupiah(pmt) + '/bulan';
+    document.getElementById('b_sub').textContent =
+      `Untuk capai ${formatRupiah(targetFV)} dalam ${years} tahun, dari saldo awal ${formatRupiah(P)} @ ${rate}%/tahun`;
+    document.getElementById('b_totalContrib').textContent = formatRupiah(totalContrib);
+    document.getElementById('b_totalGrowth').textContent = formatRupiah(totalGrowth);
+    document.getElementById('b_growthPct').textContent = growthPct.toFixed(1) + '%';
+    document.getElementById('b_barContrib').style.width = contribPct.toFixed(1) + '%';
+    document.getElementById('b_barGrowth').style.width = growthPct.toFixed(1) + '%';
+    document.getElementById('b_note').textContent =
+      `Compounding menyumbang ${growthPct.toFixed(1)}% dari target — sisanya ${formatRupiah(totalContrib)} murni dari setoran rutinmu.`;
+  }
+
+  document.getElementById('resultsB').classList.add('show');
+  document.getElementById('resultsB').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Uang Pertanggungan Asuransi Jiwa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --bg-alt:#1A1A1A; --accent:#F2EE44;
+    --white:#FFFFFF; --muted:#888888; --line:#333333; --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:'Inter', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  a{color:var(--accent);}
+
+  .topnav{border-bottom:1px solid var(--line); padding:18px 0;}
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+
+  .hero{padding:70px 0 60px; border-bottom:2px solid var(--accent);}
+  .tag{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:8px 14px; margin-bottom:28px;}
+  .hero h1{font-size:clamp(32px, 6vw, 56px); color:var(--white);}
+  .hero h1 span{color:var(--accent);}
+  .hero p{margin-top:20px; max-width:640px; color:var(--muted); font-size:18px;}
+  .hero .cta{margin-top:32px; display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:var(--black); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px; padding:14px 28px; border-radius:999px; text-decoration:none; cursor:pointer; border:none;}
+
+  section{padding:60px 0; border-bottom:1px solid var(--line);}
+  .label{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; margin-bottom:20px;}
+  section h2{font-size:clamp(26px, 4vw, 34px); margin-bottom:18px;}
+  section > .wrap > p.lead{color:var(--muted); font-size:17px; max-width:680px; margin-bottom:36px;}
+
+  .grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  @media (max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .card{border:1px solid var(--line); padding:24px; position:relative;}
+  .card .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:32px; color:var(--accent); opacity:.35; position:absolute; top:14px; right:18px;}
+  .card h3{font-size:18px; margin-bottom:8px; color:var(--white);}
+  .card p{color:var(--muted); font-size:15px;}
+
+  .steps{display:flex; flex-direction:column; gap:0;}
+  .step{display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line);}
+  .step:first-child{border-top:none;}
+  .step .n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; color:var(--accent); min-width:40px;}
+  .step h4{font-size:16px; color:var(--white); margin-bottom:6px;}
+  .step p{color:var(--muted); font-size:15px;}
+
+  .calc-box{background:var(--bg-alt); border:1px solid var(--line); padding:36px;}
+  @media (max-width:680px){ .calc-box{padding:22px;} }
+  .calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:8px;}
+  @media (max-width:680px){ .calc-grid{grid-template-columns:1fr;} }
+  .field label{display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500;}
+  .field label .hint{color:var(--accent); cursor:help; border-bottom:1px dotted var(--accent);}
+  .input-row{position:relative; display:flex; align-items:center; border:1px solid var(--line); background:var(--bg);}
+  .input-row .prefix{padding:0 14px; color:var(--muted); font-size:15px; border-right:1px solid var(--line); height:48px; display:flex; align-items:center;}
+  .input-row input[type=text]{
+    flex:1; background:transparent; border:none; outline:none; color:var(--white);
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; padding:0 14px; height:48px; width:100%;
+  }
+  input[type=range]{width:100%; accent-color:var(--accent);}
+  .slider-value{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-top:6px;}
+
+  .btn-calc{
+    width:100%; margin-top:28px; background:var(--accent); color:var(--black); border:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; padding:16px; cursor:pointer; letter-spacing:.3px;
+  }
+  .btn-calc:hover{filter:brightness(1.05);}
+
+  .results{margin-top:36px; display:none;}
+  .results.show{display:block;}
+  .result-hero{text-align:center; padding:32px 0 28px; border-top:2px solid var(--accent); border-bottom:2px solid var(--accent); margin-bottom:28px;}
+  .result-hero .small{font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:10px;}
+  .result-hero .big{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5.5vw,46px); color:var(--accent);}
+  .result-hero .sub{margin-top:8px; color:var(--white); font-size:15px;}
+
+  .bar-wrap{margin-top:8px;}
+  .bar-label{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:8px;}
+  .bar-track{display:flex; height:32px; border:1px solid var(--line); overflow:hidden;}
+  .bar-seg{display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--black); overflow:hidden; white-space:nowrap;}
+  .bar-legend{display:flex; gap:16px; margin-top:10px; font-size:13px; color:var(--muted); flex-wrap:wrap;}
+  .bar-legend span.dot{display:inline-block; width:10px; height:10px; margin-right:6px; vertical-align:middle;}
+
+  .result-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin-top:28px;}
+  @media (max-width:680px){ .result-grid{grid-template-columns:1fr;} }
+  .result-card{border:1px solid var(--line); padding:18px;}
+  .result-card .l{font-size:13px; color:var(--muted); margin-bottom:6px;}
+  .result-card .v{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:19px; color:var(--white);}
+  .result-card .v.accent{color:var(--accent);}
+
+  .breakdown-note{margin-top:24px; font-size:14px; color:var(--muted); font-style:italic; border-left:3px solid var(--accent); padding-left:14px;}
+
+  .formula-box{
+    background:var(--accent); color:var(--black); font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:clamp(13px,2.1vw,17px); padding:16px 20px; margin:16px 0; display:inline-block;
+  }
+  .logic-block{margin-bottom:36px;}
+  .logic-block h3{font-size:20px; color:var(--white); margin-bottom:10px;}
+  .logic-block p{color:var(--muted); font-size:15px; max-width:720px;}
+  table.assump{width:100%; border-collapse:collapse; margin-top:18px; font-size:14px;}
+  table.assump th{background:var(--accent); color:var(--black); text-align:left; padding:10px 14px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
+  table.assump td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--white);}
+  table.assump tr:nth-child(even) td{background:var(--bg-alt);}
+
+  footer{padding:50px 0 70px; text-align:center;}
+  footer .disclaimer{font-size:13px; color:var(--muted); max-width:620px; margin:0 auto 18px; font-style:italic;}
+  footer .handle{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent); font-size:15px;}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Asuransi Jiwa</span>
+      <h1>Kalau kamu nggak ada lagi, keluargamu <span>aman secara finansial?</span></h1>
+      <p>Bukan pertanyaan yang nyaman, tapi penting. Kalkulator ini pakai metode DIME — standar yang dipakai banyak perencana keuangan — untuk menghitung berapa Uang Pertanggungan (UP) asuransi jiwa yang sebenarnya kamu butuhkan.</p>
+      <a href="#calculator" class="cta">Hitung kebutuhan UP ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background">
+    <div class="wrap">
+      <span class="label">Kenapa Ini Penting</span>
+      <h2>"Yang penting punya asuransi" itu nggak cukup</h2>
+      <p class="lead">
+        Banyak orang punya asuransi jiwa dengan UP yang ditentukan sales atau template umum (misal "100 juta" atau "1x gaji tahunan"), tanpa benar-benar menghitung kebutuhan riil keluarga yang ditinggalkan. Metode DIME memecah kebutuhan itu jadi komponen konkret, supaya nominalnya punya dasar yang jelas — bukan tebak-tebakan.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="num">D</div>
+          <h3>Debt — Utang</h3>
+          <p>Semua utang yang harus dilunasi seketika kalau kamu tiada, supaya tidak menjadi beban keluarga yang ditinggalkan.</p>
+        </div>
+        <div class="card">
+          <div class="num">I</div>
+          <h3>Income — Penghasilan</h3>
+          <p>Berapa tahun penghasilanmu perlu "digantikan" supaya keluarga tetap bisa hidup normal sampai mereka mandiri secara finansial.</p>
+        </div>
+        <div class="card">
+          <div class="num">M</div>
+          <h3>Mortgage — Sisa KPR</h3>
+          <p>Sisa pinjaman rumah yang masih berjalan — supaya keluarga tidak kehilangan tempat tinggal akibat tidak mampu melanjutkan cicilan.</p>
+        </div>
+        <div class="card">
+          <div class="num">E</div>
+          <h3>Education — Dana Pendidikan</h3>
+          <p>Dana pendidikan anak yang masih perlu disiapkan, supaya rencana masa depan mereka tidak ikut terhenti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>Isi tiap komponen DIME</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div><h4>Debt</h4><p>Total utang pribadi di luar KPR (kartu kredit, KTA, pinjaman lain) yang harus dilunasi.</p></div></div>
+        <div class="step"><div class="n">02</div><div><h4>Income</h4><p>Penghasilan tahunanmu saat ini, dan berapa tahun kamu ingin itu "digantikan" untuk keluarga (umum: 5-15 tahun).</p></div></div>
+        <div class="step"><div class="n">03</div><div><h4>Mortgage</h4><p>Sisa pokok pinjaman KPR/properti yang masih berjalan.</p></div></div>
+        <div class="step"><div class="n">04</div><div><h4>Education</h4><p>Estimasi total dana pendidikan anak yang masih perlu disiapkan (bisa pakai hasil dari Kalkulator Dana Pendidikan Anak).</p></div></div>
+        <div class="step"><div class="n">05</div><div><h4>Aset yang sudah dimiliki</h4><p>Tabungan, investasi, atau polis asuransi lain yang sudah ada — ini akan dikurangi dari total kebutuhan.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Kalkulator</span>
+      <h2>Hitung Uang Pertanggungan yang dibutuhkan</h2>
+      <p class="lead">Isi data di bawah, lalu klik hitung.</p>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div class="field">
+            <label for="debt">D — Total utang (di luar KPR)</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="debt" inputmode="numeric" value="20000000"></div>
+          </div>
+          <div class="field">
+            <label for="annualIncome">I — Penghasilan tahunan saat ini</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="annualIncome" inputmode="numeric" value="120000000"></div>
+          </div>
+          <div class="field">
+            <label for="incomeYears">Berapa tahun penghasilan ingin digantikan</label>
+            <input type="range" id="incomeYears" min="1" max="20" step="1" value="10">
+            <div class="slider-value"><span>1 thn</span><span id="incomeYearsVal">10 tahun</span><span>20 thn</span></div>
+          </div>
+          <div class="field">
+            <label for="mortgage">M — Sisa pinjaman KPR/properti</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="mortgage" inputmode="numeric" value="300000000"></div>
+          </div>
+          <div class="field">
+            <label for="education">E — Estimasi dana pendidikan anak yang masih dibutuhkan</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="education" inputmode="numeric" value="200000000"></div>
+          </div>
+          <div class="field">
+            <label for="existingAssets">Aset & polis yang sudah dimiliki (dikurangi dari total)</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="existingAssets" inputmode="numeric" value="50000000"></div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="hitungDIME()">Hitung Uang Pertanggungan →</button>
+
+        <div class="results" id="results">
+          <div class="result-hero">
+            <div class="small">Uang Pertanggungan yang Dibutuhkan</div>
+            <div class="big" id="upAmount">Rp0</div>
+            <div class="sub" id="upSub"></div>
+          </div>
+
+          <div class="bar-wrap">
+            <div class="bar-label"><span>Komposisi kebutuhan (metode DIME)</span><span></span></div>
+            <div class="bar-track" id="dimeBar"></div>
+            <div class="bar-legend">
+              <span><span class="dot" style="background:var(--accent)"></span>D - Debt</span>
+              <span><span class="dot" style="background:var(--white)"></span>I - Income</span>
+              <span><span class="dot" style="background:#888888"></span>M - Mortgage</span>
+              <span><span class="dot" style="background:#444444"></span>E - Education</span>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-card">
+              <div class="l">Total kebutuhan (D+I+M+E)</div>
+              <div class="v" id="totalNeed">–</div>
+            </div>
+            <div class="result-card">
+              <div class="l">Dikurangi aset yang sudah ada</div>
+              <div class="v accent" id="totalAssets">–</div>
+            </div>
+          </div>
+
+          <div class="breakdown-note" id="note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Hitungan</span>
+      <h2>Metode DIME secara detail</h2>
+
+      <div class="logic-block">
+        <h3>Rumus DIME</h3>
+        <div class="formula-box">UP Dibutuhkan = D + (I × Tahun) + M + E − Aset yang Sudah Dimiliki</div>
+        <p>Setiap komponen mewakili satu jenis kebutuhan finansial spesifik yang harus dipenuhi seandainya pencari nafkah utama tiada — dengan menjumlahkannya, hasilnya jadi lebih konkret dan personal dibanding patokan umum seperti "10x gaji tahunan".</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>Kenapa "Income" dikali jumlah tahun, bukan langsung total?</h3>
+        <p>Komponen Income merepresentasikan berapa lama keluarga butuh "pengganti" penghasilanmu sampai mereka mandiri secara finansial (anak selesai sekolah, pasangan kembali bekerja, dll) — bukan untuk selamanya. Memilih 10-15 tahun adalah titik tengah yang umum dipakai, tapi sesuaikan dengan situasi keluargamu.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>Asumsi & keterbatasan</h3>
+        <table class="assump">
+          <tr><th>Asumsi</th><th>Penjelasan</th></tr>
+          <tr><td>Income flat, tidak dikompounding</td><td>Kalkulator ini tidak memperhitungkan kenaikan gaji atau inflasi pada komponen Income selama periode penggantian</td></tr>
+          <tr><td>Belum termasuk biaya pemakaman/darurat</td><td>Beberapa metode menambahkan komponen biaya pemakaman & dana darurat awal — bisa ditambahkan manual ke komponen Debt jika diperlukan</td></tr>
+          <tr><td>DIME adalah satu dari beberapa metode</td><td>Metode lain seperti Human Life Value (HLV) atau Income Replacement Ratio bisa memberi hasil sedikit berbeda — DIME dipilih karena paling mudah dipahami & dihitung sendiri</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Kalkulator ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan atau asuransi profesional. Kebutuhan asuransi jiwa setiap orang berbeda dan bisa dipengaruhi faktor lain (usia, kesehatan, jumlah tanggungan, dll). Selalu konsultasikan dengan agen asuransi berlisensi atau perencana keuangan untuk keputusan final.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  return 'Rp' + Math.round(Math.max(num,0)).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+['debt','annualIncome','mortgage','education','existingAssets'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => formatInput(e.target));
+});
+window.addEventListener('DOMContentLoaded', () => {
+  ['debt','annualIncome','mortgage','education','existingAssets'].forEach(id => formatInput(document.getElementById(id)));
+});
+
+const incomeYearsEl = document.getElementById('incomeYears');
+incomeYearsEl.addEventListener('input', () => {
+  document.getElementById('incomeYearsVal').textContent = incomeYearsEl.value + ' tahun';
+});
+
+function hitungDIME(){
+  const debt = parseRupiah(document.getElementById('debt').value);
+  const annualIncome = parseRupiah(document.getElementById('annualIncome').value);
+  const years = parseFloat(incomeYearsEl.value);
+  const mortgage = parseRupiah(document.getElementById('mortgage').value);
+  const education = parseRupiah(document.getElementById('education').value);
+  const existingAssets = parseRupiah(document.getElementById('existingAssets').value);
+
+  const incomeComponent = annualIncome * years;
+  const totalNeed = debt + incomeComponent + mortgage + education;
+  const upNeeded = Math.max(totalNeed - existingAssets, 0);
+
+  document.getElementById('upAmount').textContent = formatRupiah(upNeeded);
+  document.getElementById('upSub').textContent =
+    upNeeded <= 0
+      ? 'Aset yang sudah kamu miliki ternyata sudah menutupi seluruh kebutuhan DIME — fokuskan asuransi untuk proteksi tambahan sesuai kenyamananmu.'
+      : `Berdasarkan total kebutuhan ${formatRupiah(totalNeed)} dikurangi aset yang sudah dimiliki ${formatRupiah(existingAssets)}.`;
+
+  document.getElementById('totalNeed').textContent = formatRupiah(totalNeed);
+  document.getElementById('totalAssets').textContent = formatRupiah(existingAssets);
+
+  const components = [
+    {label:'D', value:debt, color:'var(--accent)', textColor:'var(--black)'},
+    {label:'I', value:incomeComponent, color:'var(--white)', textColor:'var(--black)'},
+    {label:'M', value:mortgage, color:'#888888', textColor:'var(--black)'},
+    {label:'E', value:education, color:'#444444', textColor:'var(--white)'},
+  ];
+  let barHtml = '';
+  components.forEach(c => {
+    const pct = totalNeed > 0 ? (c.value/totalNeed)*100 : 0;
+    if(pct > 0.5){
+      barHtml += `<div class="bar-seg" style="width:${pct.toFixed(1)}%; background:${c.color}; color:${c.textColor};">${c.label} ${pct.toFixed(0)}%</div>`;
+    }
+  });
+  document.getElementById('dimeBar').innerHTML = barHtml;
+
+  document.getElementById('note').textContent =
+    `Rincian: D=${formatRupiah(debt)}, I=${formatRupiah(incomeComponent)} (${formatRupiah(annualIncome)}/thn × ${years} thn), M=${formatRupiah(mortgage)}, E=${formatRupiah(education)}.`;
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>

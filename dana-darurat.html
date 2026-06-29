@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Dana Darurat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --bg-alt:#1A1A1A; --accent:#F2EE44;
+    --white:#FFFFFF; --muted:#888888; --line:#333333; --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:'Inter', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  a{color:var(--accent);}
+
+  .topnav{border-bottom:1px solid var(--line); padding:18px 0;}
+  .topnav .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .topnav a.back{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; color:var(--muted); text-decoration:none;}
+  .topnav a.back:hover{color:var(--accent);}
+  .topnav .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:var(--accent);}
+
+  .hero{padding:70px 0 60px; border-bottom:2px solid var(--accent);}
+  .tag{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:8px 14px; margin-bottom:28px;}
+  .hero h1{font-size:clamp(32px, 6vw, 56px); color:var(--white);}
+  .hero h1 span{color:var(--accent);}
+  .hero p{margin-top:20px; max-width:640px; color:var(--muted); font-size:18px;}
+  .hero .cta{margin-top:32px; display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:var(--black); font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px; padding:14px 28px; border-radius:999px; text-decoration:none; cursor:pointer; border:none;}
+
+  section{padding:60px 0; border-bottom:1px solid var(--line);}
+  .label{display:inline-block; background:var(--accent); color:var(--black); font-weight:600; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 12px; margin-bottom:20px;}
+  section h2{font-size:clamp(26px, 4vw, 34px); margin-bottom:18px;}
+  section > .wrap > p.lead{color:var(--muted); font-size:17px; max-width:680px; margin-bottom:36px;}
+
+  .grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
+  @media (max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .card{border:1px solid var(--line); padding:24px;}
+  .card h3{font-size:18px; margin-bottom:8px; color:var(--white);}
+  .card p{color:var(--muted); font-size:15px;}
+
+  .steps{display:flex; flex-direction:column; gap:0;}
+  .step{display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line);}
+  .step:first-child{border-top:none;}
+  .step .n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; color:var(--accent); min-width:40px;}
+  .step h4{font-size:16px; color:var(--white); margin-bottom:6px;}
+  .step p{color:var(--muted); font-size:15px;}
+
+  .calc-box{background:var(--bg-alt); border:1px solid var(--line); padding:36px;}
+  @media (max-width:680px){ .calc-box{padding:22px;} }
+  .calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:8px;}
+  @media (max-width:680px){ .calc-grid{grid-template-columns:1fr;} }
+  .field label{display:block; font-size:13px; color:var(--muted); margin-bottom:8px; font-weight:500;}
+  .input-row{position:relative; display:flex; align-items:center; border:1px solid var(--line); background:var(--bg);}
+  .input-row .prefix{padding:0 14px; color:var(--muted); font-size:15px; border-right:1px solid var(--line); height:48px; display:flex; align-items:center;}
+  .input-row input[type=text], .input-row select{
+    flex:1; background:transparent; border:none; outline:none; color:var(--white);
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; padding:0 14px; height:48px; width:100%; appearance:none;
+  }
+  .input-row select{cursor:pointer;}
+  .input-row select option{background:var(--bg); color:var(--white);}
+
+  .btn-calc{
+    width:100%; margin-top:28px; background:var(--accent); color:var(--black); border:none;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; padding:16px; cursor:pointer; letter-spacing:.3px;
+  }
+  .btn-calc:hover{filter:brightness(1.05);}
+
+  .results{margin-top:36px; display:none;}
+  .results.show{display:block;}
+  .result-hero{text-align:center; padding:32px 0 28px; border-top:2px solid var(--accent); border-bottom:2px solid var(--accent); margin-bottom:28px;}
+  .result-hero .small{font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:10px;}
+  .result-hero .big{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,5.5vw,46px); color:var(--accent);}
+  .result-hero .sub{margin-top:8px; color:var(--white); font-size:15px;}
+
+  .result-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  @media (max-width:680px){ .result-grid{grid-template-columns:1fr;} }
+  .result-card{border:1px solid var(--line); padding:18px;}
+  .result-card .l{font-size:13px; color:var(--muted); margin-bottom:6px;}
+  .result-card .v{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; color:var(--white);}
+  .result-card .v.accent{color:var(--accent);}
+
+  .progress-wrap{margin-top:28px;}
+  .progress-label{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:8px;}
+  .progress-bar{height:18px; background:var(--bg); border:1px solid var(--line); overflow:hidden;}
+  .progress-fill{height:100%; background:var(--accent); width:0%; transition:width .6s ease;}
+
+  .breakdown-note{margin-top:24px; font-size:14px; color:var(--muted); font-style:italic; border-left:3px solid var(--accent); padding-left:14px;}
+
+  .formula-box{
+    background:var(--accent); color:var(--black); font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:clamp(13px,2.1vw,17px); padding:16px 20px; margin:16px 0; display:inline-block;
+  }
+  .logic-block{margin-bottom:36px;}
+  .logic-block h3{font-size:20px; color:var(--white); margin-bottom:10px;}
+  .logic-block p{color:var(--muted); font-size:15px; max-width:720px;}
+  table.assump{width:100%; border-collapse:collapse; margin-top:18px; font-size:14px;}
+  table.assump th{background:var(--accent); color:var(--black); text-align:left; padding:10px 14px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
+  table.assump td{padding:10px 14px; border-bottom:1px solid var(--line); color:var(--white);}
+  table.assump tr:nth-child(even) td{background:var(--bg-alt);}
+
+  footer{padding:50px 0 70px; text-align:center;}
+  footer .disclaimer{font-size:13px; color:var(--muted); max-width:620px; margin:0 auto 18px; font-style:italic;}
+  footer .handle{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent); font-size:15px;}
+</style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <a href="index.html" class="back">← Semua Kalkulator</a>
+      <span class="brand">@wealthymindset88</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Dana Darurat</span>
+      <h1>Berapa <span>idealnya</span> dana darurat buat situasimu?</h1>
+      <p>"3-6 bulan pengeluaran" itu cuma rule of thumb umum — angka idealmu sebenarnya tergantung status keluarga dan stabilitas pekerjaanmu. Kalkulator ini sesuaikan rekomendasinya dengan situasimu.</p>
+      <a href="#calculator" class="cta">Cek target dana daruratmu ↓</a>
+    </div>
+  </header>
+
+  <!-- ============ BACKGROUND ============ -->
+  <section id="background">
+    <div class="wrap">
+      <span class="label">Kenapa Ini Penting</span>
+      <h2>Dana darurat bukan angka yang sama untuk semua orang</h2>
+      <p class="lead">
+        Dana darurat adalah uang likuid yang disiapkan khusus untuk situasi tak terduga — kehilangan pekerjaan, sakit, kerusakan mendadak, dll — supaya kamu tidak perlu berutang atau menjual aset jangka panjang dalam kondisi terdesak. Target idealnya berbeda tergantung dua faktor utama: stabilitas pemasukan dan jumlah orang yang bergantung padamu.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>👤 Status keluarga</h3>
+          <p>Makin banyak orang yang bergantung secara finansial padamu (pasangan, anak), makin besar buffer yang dibutuhkan — karena risiko & kebutuhan yang harus ditanggung juga lebih besar.</p>
+        </div>
+        <div class="card">
+          <h3>💼 Stabilitas pekerjaan</h3>
+          <p>Karyawan tetap dengan pesangon biasanya butuh buffer lebih kecil dibanding freelancer/wirausaha yang pemasukannya naik-turun dan tidak punya jaring pengaman serupa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PAKAI ============ -->
+  <section id="cara-pakai">
+    <div class="wrap">
+      <span class="label">Cara Pakai</span>
+      <h2>3 langkah</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div><h4>Isi pengeluaran bulanan</h4><p>Total kebutuhan rutin bulananmu.</p></div></div>
+        <div class="step"><div class="n">02</div><div><h4>Pilih status keluarga & jenis pekerjaan</h4><p>Kalkulator akan menyesuaikan target bulan berdasarkan kombinasi keduanya.</p></div></div>
+        <div class="step"><div class="n">03</div><div><h4>Isi dana darurat yang sudah dimiliki</h4><p>Untuk melihat progress kamu menuju target — isi 0 kalau belum mulai.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section id="calculator">
+    <div class="wrap">
+      <span class="label">Kalkulator</span>
+      <h2>Hitung target dana daruratmu</h2>
+      <p class="lead">Isi data di bawah, lalu klik hitung.</p>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div class="field">
+            <label for="expenses">Pengeluaran bulanan</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="expenses" inputmode="numeric" value="6000000"></div>
+          </div>
+          <div class="field">
+            <label for="currentFund">Dana darurat yang sudah dimiliki</label>
+            <div class="input-row"><span class="prefix">Rp</span><input type="text" id="currentFund" inputmode="numeric" value="10000000"></div>
+          </div>
+          <div class="field">
+            <label for="familyStatus">Status keluarga</label>
+            <div class="input-row">
+              <select id="familyStatus">
+                <option value="single">Single</option>
+                <option value="married_no_kids">Menikah, belum punya anak</option>
+                <option value="married_kids" selected>Menikah, punya anak/tanggungan</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="jobType">Jenis pekerjaan</label>
+            <div class="input-row">
+              <select id="jobType">
+                <option value="employee" selected>Karyawan tetap</option>
+                <option value="freelance">Freelance / Wirausaha / Komisi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="hitungDanaDarurat()">Hitung Target Dana Darurat →</button>
+
+        <div class="results" id="results">
+          <div class="result-hero">
+            <div class="small">Target Dana Darurat untuk Situasimu</div>
+            <div class="big" id="targetAmount">Rp0</div>
+            <div class="sub" id="targetSub"></div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-card">
+              <div class="l">Target bulan cakupan</div>
+              <div class="v" id="targetMonths">–</div>
+            </div>
+            <div class="result-card">
+              <div class="l">Dana darurat saat ini setara</div>
+              <div class="v accent" id="currentMonths">–</div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Progress menuju target</span><span id="progressPct">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+
+          <div class="breakdown-note" id="note"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIKA ============ -->
+  <section id="logika">
+    <div class="wrap">
+      <span class="label">Logika Di Balik Hitungan</span>
+      <h2>Tabel rekomendasi yang dipakai kalkulator ini</h2>
+
+      <div class="logic-block">
+        <table class="assump">
+          <tr><th>Status Keluarga</th><th>Karyawan Tetap</th><th>Freelance / Wirausaha</th></tr>
+          <tr><td>Single</td><td>3 bulan</td><td>9 bulan</td></tr>
+          <tr><td>Menikah, belum punya anak</td><td>6 bulan</td><td>9 bulan</td></tr>
+          <tr><td>Menikah, punya anak/tanggungan</td><td>6 bulan</td><td>12 bulan</td></tr>
+        </table>
+        <p style="margin-top:16px;">Logikanya: makin banyak tanggungan dan makin tidak stabil pemasukan, makin besar buffer yang dibutuhkan untuk tetap merasa aman menghadapi kejadian tak terduga.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>Rumus dasar</h3>
+        <div class="formula-box">Target Dana Darurat = Pengeluaran Bulanan × Jumlah Bulan Rekomendasi</div>
+      </div>
+
+      <div class="logic-block">
+        <h3>Kenapa freelancer/wirausaha butuh lebih banyak?</h3>
+        <p>Karyawan tetap pada umumnya punya pesangon, periode notice sebelum diberhentikan, dan pemasukan yang lebih bisa diprediksi. Freelancer & wirausaha menghadapi fluktuasi pemasukan bulan ke bulan dan tidak punya jaring pengaman serupa — sehingga butuh buffer yang lebih besar untuk menutupi periode sepi pemasukan.</p>
+      </div>
+
+      <div class="logic-block">
+        <h3>Asumsi & keterbatasan</h3>
+        <table class="assump">
+          <tr><th>Asumsi</th><th>Penjelasan</th></tr>
+          <tr><td>Tabel rekomendasi adalah rule of thumb</td><td>Bisa disesuaikan naik/turun sesuai kenyamanan & risiko spesifik pekerjaanmu</td></tr>
+          <tr><td>Belum memperhitungkan pesangon</td><td>Kalau kamu sudah punya estimasi pesangon, kebutuhan dana darurat tunai bisa sedikit lebih rendah dari angka di sini</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Kalkulator ini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan profesional. Kebutuhan dana darurat aktual bisa berbeda sesuai kondisi spesifikmu. Selalu lakukan riset sendiri atau konsultasi dengan perencana keuangan berlisensi untuk keputusan besar.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+<script>
+function parseRupiah(str){
+  return parseFloat(String(str).replace(/[^0-9]/g, '')) || 0;
+}
+function formatRupiah(num){
+  return 'Rp' + Math.round(num).toLocaleString('id-ID');
+}
+function formatInput(el){
+  let raw = parseRupiah(el.value);
+  el.value = raw ? raw.toLocaleString('id-ID') : '';
+}
+['expenses','currentFund'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => formatInput(e.target));
+});
+window.addEventListener('DOMContentLoaded', () => {
+  ['expenses','currentFund'].forEach(id => formatInput(document.getElementById(id)));
+});
+
+const MONTHS_TABLE = {
+  single: {employee: 3, freelance: 9},
+  married_no_kids: {employee: 6, freelance: 9},
+  married_kids: {employee: 6, freelance: 12}
+};
+
+function hitungDanaDarurat(){
+  const expenses = parseRupiah(document.getElementById('expenses').value);
+  const currentFund = parseRupiah(document.getElementById('currentFund').value);
+  const familyStatus = document.getElementById('familyStatus').value;
+  const jobType = document.getElementById('jobType').value;
+
+  if(expenses <= 0){
+    alert('Isi pengeluaran bulanan dulu ya.');
+    return;
+  }
+
+  const targetMonths = MONTHS_TABLE[familyStatus][jobType];
+  const targetAmount = expenses * targetMonths;
+  const currentMonths = expenses > 0 ? currentFund / expenses : 0;
+  const progressPct = Math.min((currentFund/targetAmount)*100, 100);
+
+  document.getElementById('targetAmount').textContent = formatRupiah(targetAmount);
+  document.getElementById('targetMonths').textContent = targetMonths + ' bulan';
+  document.getElementById('currentMonths').textContent = currentMonths.toFixed(1) + ' bulan';
+
+  let subText;
+  if(progressPct >= 100){
+    subText = 'Target dana daruratmu sudah tercapai — pertimbangkan mengalihkan kelebihan dana ke instrumen investasi jangka panjang.';
+  } else {
+    const remaining = targetAmount - currentFund;
+    subText = `Kamu masih butuh ${formatRupiah(remaining)} lagi untuk mencapai target ${targetMonths} bulan pengeluaran.`;
+  }
+  document.getElementById('targetSub').textContent = subText;
+
+  document.getElementById('progressPct').textContent = progressPct.toFixed(1) + '%';
+  document.getElementById('progressFill').style.width = progressPct.toFixed(1) + '%';
+
+  const statusLabel = {single:'Single', married_no_kids:'Menikah belum punya anak', married_kids:'Menikah dengan anak/tanggungan'}[familyStatus];
+  const jobLabel = {employee:'Karyawan tetap', freelance:'Freelance/Wirausaha'}[jobType];
+  document.getElementById('note').textContent =
+    `Rekomendasi ${targetMonths} bulan ini berdasarkan kombinasi status "${statusLabel}" dan pekerjaan "${jobLabel}".`;
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>
