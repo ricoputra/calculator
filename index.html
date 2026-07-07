@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealthy Mindset — Kalkulator Keuangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --bg-alt:#1A1A1A; --accent:#F2EE44;
+    --white:#FFFFFF; --muted:#888888; --line:#333333; --black:#0F0F0F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--white); font-family:'Inter', sans-serif; line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; letter-spacing:-0.01em;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
+  a{color:var(--accent); text-decoration:none;}
+
+  .hero{padding:90px 0 70px; border-bottom:2px solid var(--accent); text-align:center;}
+  .tag{
+    display:inline-block; background:var(--accent); color:var(--black);
+    font-weight:600; font-size:13px; letter-spacing:1px; text-transform:uppercase;
+    padding:8px 14px; margin-bottom:28px;
+  }
+  .hero h1{font-size:clamp(36px, 7vw, 64px); color:var(--white); max-width:760px; margin:0 auto;}
+  .hero h1 span{color:var(--accent);}
+  .hero p{margin-top:20px; max-width:600px; color:var(--muted); font-size:18px; margin-left:auto; margin-right:auto;}
+
+  .tools{padding:64px 0;}
+  .section-title{
+    font-size:20px; color:var(--white); margin-bottom:24px; margin-top:48px;
+  }
+  .section-title:first-child{ margin-top:0; }
+  .tools-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  }
+  @media (max-width:680px){ .tools-grid{grid-template-columns:1fr;} }
+
+  .tool-card{
+    border:1px solid var(--line); padding:32px; position:relative;
+    display:flex; flex-direction:column; transition:.2s; cursor:pointer;
+  }
+  .tool-card:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .tool-card .icon{font-size:36px; margin-bottom:18px;}
+  .tool-card h3{font-size:22px; color:var(--white); margin-bottom:10px;}
+  .tool-card p{color:var(--muted); font-size:15px; margin-bottom:20px; flex-grow:1;}
+  .tool-card .go{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px;
+    color:var(--accent); display:inline-flex; align-items:center; gap:6px;
+  }
+  .tool-card .tagline{
+    position:absolute; top:24px; right:24px;
+    font-size:11px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--muted); border:1px solid var(--line); padding:4px 10px;
+  }
+
+  footer{padding:50px 0 70px; text-align:center; border-top:1px solid var(--line);}
+  footer .disclaimer{font-size:13px; color:var(--muted); max-width:620px; margin:0 auto 18px; font-style:italic;}
+  footer .handle{font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent); font-size:15px;}
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Wealthy Mindset Tools</span>
+      <h1>Kalkulator keuangan buat <span>rencanain hidup</span>, bukan cuma mimpi.</h1>
+      <p>Semua tool gratis, langsung jalan di browser, nggak perlu install apa-apa. Pilih sesuai apa yang lagi kamu pikirin.</p>
+    </div>
+  </header>
+
+  <section class="tools">
+    <div class="wrap">
+      <h2 class="section-title">💰 Investasi & Kebebasan Finansial</h2>
+      <div class="tools-grid">
+
+        <a href="fire-calculator.html" class="tool-card">
+          <span class="tagline">Pensiun Dini</span>
+          <div class="icon">🔥</div>
+          <h3>Kalkulator FIRE</h3>
+          <p>Hitung FIRE Number-mu dan berapa tahun lagi kamu bisa berhenti kerja karena udah bebas finansial — bukan karena terpaksa.</p>
+          <span class="go">Buka kalkulator →</span>
+        </a>
+
+        <a href="compound-interest-calculator.html" class="tool-card">
+          <span class="tagline">Pertumbuhan Investasi</span>
+          <div class="icon">📈</div>
+          <h3>Kalkulator Duit Beranak Pinak</h3>
+          <p>Lihat seberapa besar investasimu bisa tumbuh lewat compounding — atau berapa investasi bulanan yang dibutuhkan buat capai target tertentu.</p>
+          <span class="go">Buka kalkulator →</span>
+        </a>
+
+      </div>
+
+      <h2 class="section-title">🏠 Properti & Utang</h2>
+      <div class="tools-grid">
+
+        <a href="kalkulator-kpr.html" class="tool-card">
+          <span class="tagline">Properti</span>
+          <div class="icon">🏦</div>
+          <h3>Kalkulator Keterjangkauan KPR</h3>
+          <p>Hitung cicilan maksimal yang aman, kapasitas pinjaman, dan estimasi harga rumah yang benar-benar terjangkau buat kantongmu.</p>
+          <span class="go">Buka kalkulator →</span>
+        </a>
+
+        <a href="strategi-lunasin-utang.html" class="tool-card">
+          <span class="tagline">Bebas Utang</span>
+          <div class="icon">❄️</div>
+          <h3>Strategi Lunasin Utang</h3>
+          <p>Bandingkan strategi Snowball vs Avalanche untuk melunasi banyak utang sekaligus — mana yang lebih cepat & lebih hemat untuk kombinasi utangmu.</p>
+          <span class="go">Bandingkan strategi →</span>
+        </a>
+
+        <a href="sewa-vs-beli-rumah.html" class="tool-card">
+          <span class="tagline">Properti</span>
+          <div class="icon">🔑</div>
+          <h3>Kalkulator Sewa vs Beli Rumah</h3>
+          <p>Simulasi kekayaan akhir kamu di dua skenario — sewa sambil investasi selisihnya, vs beli rumah dengan KPR. Jawaban berbasis angka, bukan opini.</p>
+          <span class="go">Bandingkan sekarang →</span>
+        </a>
+
+      </div>
+
+      <h2 class="section-title">🕌 Zakat & Pajak</h2>
+      <div class="tools-grid">
+
+        <a href="kalkulator-zakat.html" class="tool-card">
+          <span class="tagline">Ibadah</span>
+          <div class="icon">🕌</div>
+          <h3>Kalkulator Zakat</h3>
+          <p>Hitung zakat maal dan zakat profesi/penghasilan berdasarkan nisab resmi BAZNAS 2026 — tau persis kapan kamu sudah wajib zakat.</p>
+          <span class="go">Hitung zakat →</span>
+        </a>
+
+        <a href="kalkulator-pph21.html" class="tool-card">
+          <span class="tagline">Gaji & Pajak</span>
+          <div class="icon">🧾</div>
+          <h3>Kalkulator PPh 21 (Take-Home Pay)</h3>
+          <p>Estimasi gaji bersih dari gaji kotor — pakai tarif progresif dan PTKP resmi 2026, lengkap breakdown lapisan pajaknya.</p>
+          <span class="go">Hitung take-home pay →</span>
+        </a>
+
+      </div>
+
+      <h2 class="section-title">🛡️ Proteksi & Keluarga</h2>
+      <div class="tools-grid">
+
+        <a href="dana-pendidikan-anak.html" class="tool-card">
+          <span class="tagline">Keluarga</span>
+          <div class="icon">🎓</div>
+          <h3>Kalkulator Dana Pendidikan Anak</h3>
+          <p>Hitung biaya pendidikan anak di masa depan (dengan inflasi pendidikan) dan berapa yang perlu disiapkan tiap bulan dari sekarang.</p>
+          <span class="go">Buka kalkulator →</span>
+        </a>
+
+        <a href="asuransi-jiwa-dime.html" class="tool-card">
+          <span class="tagline">Asuransi</span>
+          <div class="icon">🛡️</div>
+          <h3>Kalkulator Uang Pertanggungan Asuransi Jiwa</h3>
+          <p>Pakai metode DIME (Debt, Income, Mortgage, Education) untuk hitung kebutuhan asuransi jiwa yang sebenarnya — bukan tebak-tebakan.</p>
+          <span class="go">Hitung kebutuhan UP →</span>
+        </a>
+
+        <a href="dana-darurat.html" class="tool-card">
+          <span class="tagline">Keamanan Finansial</span>
+          <div class="icon">🧯</div>
+          <h3>Kalkulator Dana Darurat</h3>
+          <p>Target dana darurat ideal yang disesuaikan dengan status keluarga & stabilitas pekerjaanmu — bukan rule of thumb generik.</p>
+          <span class="go">Cek targetmu →</span>
+        </a>
+
+        <a href="split-keuangan-suami-istri.html" class="tool-card">
+          <span class="tagline">Pasangan</span>
+          <div class="icon">💑</div>
+          <h3>Kalkulator Split Keuangan Suami-Istri</h3>
+          <p>Bandingkan 3 metode pembagian keuangan rumah tangga sekaligus — 50/50, proporsional, dan gabung semua — biar diskusi sama pasangan berbasis angka.</p>
+          <span class="go">Bandingkan metode →</span>
+        </a>
+
+      </div>
+
+      <h2 class="section-title">📊 Cek Kesehatan Finansial</h2>
+      <div class="tools-grid">
+
+        <a href="tes-kesehatan-finansial.html" class="tool-card">
+          <span class="tagline">Cek Kondisi</span>
+          <div class="icon">🩺</div>
+          <h3>Tes Kesehatan Finansial</h3>
+          <p>Dapatkan skor 0-100 berdasarkan savings rate, rasio utang, dan dana darurat — tau persis di mana posisi keuanganmu sekarang.</p>
+          <span class="go">Mulai tes →</span>
+        </a>
+
+        <a href="gaji-riil-vs-inflasi.html" class="tool-card">
+          <span class="tagline">Daya Beli</span>
+          <div class="icon">📉</div>
+          <h3>Kalkulator Gaji Riil vs Inflasi</h3>
+          <p>Gaji naik tapi kerasa segitu-gitu aja? Lihat apakah daya beli riilmu benar-benar naik, atau cuma mengejar inflasi.</p>
+          <span class="go">Cek gaji riilmu →</span>
+        </a>
+
+        <a href="burn-rate-phk.html" class="tool-card">
+          <span class="tagline">Skenario PHK</span>
+          <div class="icon">⏳</div>
+          <h3>Kalkulator Burn Rate (PHK)</h3>
+          <p>Kalau besok kena PHK, tabunganmu tahan berapa bulan? Plus simulasi seberapa besar efek memangkas pengeluaran.</p>
+          <span class="go">Cek burn rate-mu →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" style="padding-top:0; border:none;">
+    <div class="wrap">
+      <h2 class="section-title">🔍 Audit & Tracking</h2>
+      <div class="tools-grid">
+
+        <a href="subscriptions-day.html" class="tool-card">
+          <span class="tagline">Audit Langganan</span>
+          <div class="icon">🧾</div>
+          <h3>Subscriptions Day — Audit Kebocoran Bulanan</h3>
+          <p>Daftarkan semua langganan & auto-debit, lihat total "kebocoran" vs benchmark rata-rata Indonesia, putuskan mana yang dicoret — lalu cetak struk auditmu.</p>
+          <span class="go">Mulai audit →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="disclaimer">Semua kalkulator di sini untuk tujuan edukasi & ilustrasi, bukan nasihat keuangan profesional. Selalu lakukan riset sendiri atau konsultasi dengan perencana keuangan berlisensi sebelum mengambil keputusan besar.</p>
+    <div class="handle">@wealthymindset88</div>
+  </footer>
+
+</body>
+</html>
